@@ -1,0 +1,26 @@
+{
+  "name": "@gridlock/sim",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./worker": "./src/worker.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.dom.json",
+    "test": "vitest run",
+    "bench": "tsx scripts/bench.ts",
+    "probe": "tsx scripts/probe.ts"
+  },
+  "dependencies": {
+    "@gridlock/contracts": "workspace:*",
+    "@gridlock/geometry": "workspace:*",
+    "@gridlock/rules": "workspace:*"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "vitest": "^5.0.5"
+  }
+}

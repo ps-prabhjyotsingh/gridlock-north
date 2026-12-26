@@ -1,0 +1,156 @@
+{
+  "id": "ON-v1",
+  "jurisdiction": "Ontario, Canada",
+  "version": "0.1.0",
+  "drivingSide": "right",
+  "speedUnit": "kmh",
+  "speed": {
+    "defaultUrbanKmh": 50,
+    "defaultRuralKmh": 80,
+    "legalMinKmh": 30,
+    "legalMaxKmh": 80,
+    "stepKmh": 10,
+    "schoolZoneKmh": [40, 30],
+    "defaultByClassKmh": {
+      "local": 40,
+      "collector": 50,
+      "arterial": 60
+    },
+    "schoolZoneTimes": [
+      [27000, 34200],
+      [41400, 46800],
+      [52200, 59400]
+    ]
+  },
+  "intersections": {
+    "rightOnRed": "allowed",
+    "uncontrolled": "yield_to_right",
+    "leftTurn": "yield_to_oncoming",
+    "amber": "stop_if_safe",
+    "allWayStop": "first_to_stop_then_right",
+    "roundabout": "yield_to_circulating"
+  },
+  "pedestrians": {
+    "crossoverYield": "whole_roadway",
+    "crosswalkYield": "own_path",
+    "schoolCrossing": "stop_until_clear"
+  },
+  "specialVehicles": {
+    "emergencyApproach": "pull_right_and_stop",
+    "moveOver": true,
+    "moveOverFor": ["ambulance", "fire_truck", "tow_truck", "road_crew"]
+  },
+  "parking": {
+    "clearOfJunctionM": 9,
+    "clearOfCrossingM": 15
+  },
+  "sources": [
+    {
+      "rule": "default_speed_limit",
+      "citation": "HTA s. 128(1)",
+      "summary": "Roads without a posted limit are 50 km/h in towns and 80 km/h outside them. In the game every road has a limit; new roads get 40, 50 or 60 km/h by class, and imported roads with no limit tagged get the same.",
+      "url": "https://www.ontario.ca/laws/statute/90h08"
+    },
+    {
+      "rule": "school_zone",
+      "citation": "HTA s. 128(5) (municipal by-law sets the limit and times)",
+      "summary": "A school zone lowers the limit (40 km/h by default, 30 allowed) on weekdays at school times only: 7:30–9:30, 11:30–13:00 and 14:30–16:30 on the game clock. Speeders still exceed it.",
+      "url": "https://www.ontario.ca/laws/statute/90h08"
+    },
+    {
+      "rule": "community_safety_zone",
+      "citation": "HTA s. 214.1",
+      "summary": "A community safety zone raises fines in real life (not demerit points). The game has no fines, so it is a label on the map only (decision 15).",
+      "url": "https://www.ontario.ca/laws/statute/90h08"
+    },
+    {
+      "rule": "red_light",
+      "citation": "HTA s. 144(18)",
+      "summary": "Drivers stop at a red light and wait for green. Only red-light runners (a chaos type) go on red.",
+      "url": "https://www.ontario.ca/laws/statute/90h08"
+    },
+    {
+      "rule": "amber_light",
+      "citation": "HTA s. 144(15)",
+      "summary": "On amber, drivers stop if they can do so comfortably; those too close go through. A left-turner already waiting in the junction finishes its turn once oncoming traffic is stopping (decision 53).",
+      "url": "https://www.ontario.ca/laws/statute/90h08"
+    },
+    {
+      "rule": "right_on_red",
+      "citation": "HTA s. 144(19)",
+      "summary": "After a full stop, drivers may turn right on red when the way is clear, unless a \"No right on red\" sign bans it at that approach.",
+      "url": "https://www.ontario.ca/laws/statute/90h08"
+    },
+    {
+      "rule": "left_turn_yield",
+      "citation": "HTA s. 141(5)",
+      "summary": "A left turn waits for oncoming traffic going straight or turning right to pass, with a gap long enough to clear the junction.",
+      "url": "https://www.ontario.ca/laws/statute/90h08"
+    },
+    {
+      "rule": "uncontrolled_yield_right",
+      "citation": "HTA s. 135(3)",
+      "summary": "At a junction with no signs or signals, a driver yields to a car arriving from the right at about the same time; otherwise first come, first served.",
+      "url": "https://www.ontario.ca/laws/statute/90h08"
+    },
+    {
+      "rule": "two_way_stop",
+      "citation": "HTA s. 136(1)",
+      "summary": "Drivers on the road with the stop sign stop at the line, then go when there is a safe gap in traffic on the road that keeps going.",
+      "url": "https://www.ontario.ca/laws/statute/90h08"
+    },
+    {
+      "rule": "all_way_stop",
+      "citation": "HTA s. 136(1) (the duty to stop); the order comes from the MTO Official Driver's Handbook",
+      "summary": "At an all-way stop, drivers go in the order they stopped; when two stop together, the one on the left yields to the one on the right. Cars whose paths don't cross may go together.",
+      "url": "https://www.ontario.ca/laws/statute/90h08"
+    },
+    {
+      "rule": "roundabout_yield",
+      "citation": "HTA s. 138(1) (yield signs at each entry)",
+      "summary": "Drivers entering a roundabout yield to traffic already circulating.",
+      "url": "https://www.ontario.ca/laws/statute/90h08"
+    },
+    {
+      "rule": "crosswalk_yield",
+      "citation": "HTA s. 144(7)",
+      "summary": "At signals, pedestrians cross with the parallel green, and turning drivers yield to anyone in their path through the crosswalk. With \"Walkers first\" at a junction, they wait until the whole crosswalk is empty.",
+      "url": "https://www.ontario.ca/laws/statute/90h08"
+    },
+    {
+      "rule": "crossover_yield",
+      "citation": "HTA s. 140(1)",
+      "summary": "At a pedestrian crossover, drivers stop for a pedestrian crossing and wait until the pedestrian has left the whole roadway.",
+      "url": "https://www.ontario.ca/laws/statute/90h08"
+    },
+    {
+      "rule": "school_crossing",
+      "citation": "HTA s. 176(3)",
+      "summary": "At school times a crossing guard stops traffic at a school crossing; drivers stay stopped until the guard and the children have left the roadway.",
+      "url": "https://www.ontario.ca/laws/statute/90h08"
+    },
+    {
+      "rule": "emergency_vehicle",
+      "citation": "HTA s. 159(1)",
+      "summary": "When an ambulance or fire truck approaches with lights and siren, drivers pull to the right and stop until it passes.",
+      "url": "https://www.ontario.ca/laws/statute/90h08"
+    },
+    {
+      "rule": "move_over",
+      "citation": "HTA s. 159(2) and (3)",
+      "summary": "Drivers passing a stopped emergency vehicle or tow truck with flashing lights slow down and move one lane away when they safely can. The game applies the same to road crews at work.",
+      "url": "https://www.ontario.ca/laws/statute/90h08"
+    },
+    {
+      "rule": "truck_route",
+      "citation": "Municipal by-laws (truck routes)",
+      "summary": "Trucks keep to arterials and collectors and use local streets only to reach a stop. A truck ban on a road keeps them off it except for a stop on that road (decision 12)."
+    },
+    {
+      "rule": "no_parking_near_junction",
+      "citation": "Municipal by-laws, for example Toronto Municipal Code ch. 950",
+      "summary": "Curb spots stop 9 m short of a junction and 15 m short of a crossover or school crossing. A no-parking rule removes a street's curb spots.",
+      "url": "https://www.toronto.ca/legdocs/municode/1184_950.pdf"
+    }
+  ]
+}

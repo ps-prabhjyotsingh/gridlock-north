@@ -1,0 +1,6 @@
+pnpm-lock.yaml
+node_modules
+dist
+coverage
+# Markdown is written by hand or generated from the Claude Doc; keep its layout as-is.
+**/*.md

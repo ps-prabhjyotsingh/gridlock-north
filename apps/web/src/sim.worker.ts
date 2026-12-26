@@ -1,0 +1,1 @@
+import '@gridlock/sim/worker';

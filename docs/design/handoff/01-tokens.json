@@ -1,0 +1,984 @@
+{
+  "$schema": "Gridlock North theme v2 (handoff round 3). Same groups as apps/web/src/theme/tokens.ts; map colours split day/night.",
+  "color": {
+    "ui": {
+      "ink": "#22212B",
+      "surface": "#FFFDF7",
+      "surfaceWarm": "#F1E7CF",
+      "textMuted": "#5E5A6B",
+      "textFaint": "#706C7C",
+      "divider": "#EEE6D2",
+      "borderSoft": "#DCD3C2",
+      "disabled": "#B7B3A8",
+      "accent": "#2E64E0",
+      "accentTint": "#EEF3FF",
+      "accentRing": "#B9CCF7",
+      "good": "#1E7F4F",
+      "goodBright": "#2EA36B",
+      "alarm": "#C93A2E",
+      "alarmTint": "#FBE7E4",
+      "alarmInk": "#8E2219",
+      "warn": "#966A10",
+      "warnBright": "#F2A93B",
+      "star": "#D9A21E",
+      "starOff": "#CFC6B0",
+      "meterTrack": "#EEE6D2",
+      "gusYellow": "#F2C14E",
+      "onColor": "#FFFFFF",
+      "scrim": "rgba(34,33,43,0.45)",
+      "loadingVeil": "rgba(228,225,212,0.86)",
+      "warnChanged": "was #B07A12 in rounds 2–3 (3.7:1 with white text); darkened to pass 4.5:1"
+    },
+    "map": {
+      "day": {
+        "background": "#E4E1D4",
+        "ground": "#DFE2CC",
+        "lawn": "#D8DEC4",
+        "park": "#CDD9B6",
+        "road": {
+          "local": "#76787C",
+          "collector": "#717377",
+          "arterial": "#6C6E73"
+        },
+        "marking": "#F4F1E6",
+        "sidewalk": "#ECE8DC",
+        "kerb": "#CFC7B3",
+        "paving": "#E3DFD3",
+        "forecourt": "#E3DFD3",
+        "rearLot": "#BDBAB2",
+        "parkingAsphalt": "#8E9093",
+        "driveway": "#E5E0D2",
+        "hedge": "#A8BD92",
+        "fence": "#BDB39F",
+        "plaza": "#E8E2D2",
+        "plantedBed": "#C3D4A6",
+        "serviceBin": "#8C9A8F",
+        "water": "#A9C7D3",
+        "waterEdge": "#93B4C2",
+        "rail": {
+          "ballast": "#B3AA9A",
+          "line": "#7E776C"
+        },
+        "wood": "#A9C192",
+        "tree": {
+          "base": "#A0BA8A",
+          "dark": "#93AE7E",
+          "highlight": "#B6CAA1"
+        },
+        "field": {
+          "grass": "#C6D7A7",
+          "line": "#F4F2EA"
+        },
+        "roof": {
+          "house": {
+            "terracotta": ["#D3AF9E", "#BD9887", "#A98777"],
+            "slate": ["#AFB7C3", "#99A2B0", "#878F9D"],
+            "ochre": ["#D9CCAB", "#C4B693", "#AFA07F"],
+            "stone": ["#CDBBA6", "#B8A68F", "#A39079"],
+            "grey": ["#CCC4B8", "#B6AEA1", "#A1998C"],
+            "_order": "[light pitch, dark pitch, side wall]"
+          },
+          "shop": {
+            "terracotta": "#D9B5A0",
+            "slate": "#B9C6D6",
+            "ochre": "#DCCB9F",
+            "sand": "#D6C6B4",
+            "rose": "#D8BFC8",
+            "lilac": "#C9C1DA",
+            "cream": "#E2D6C2",
+            "parapet": "#B8B0A2",
+            "side": "#A09787",
+            "unit": "#F2EFE8",
+            "largeRoofSet": ["terracotta", "slate", "ochre", "cream"]
+          },
+          "apartments": {
+            "roof": "#D0CABF",
+            "parapet": "#B5AFA3",
+            "side": "#9D978B",
+            "unit": "#F2EFE8"
+          },
+          "school": {
+            "roof": "#DDCAA1",
+            "dark": "#CAB78C",
+            "side": "#B4A17B"
+          },
+          "hospital": {
+            "roof": "#E7E2D9",
+            "side": "#C4BDB1",
+            "cross": "#C9908A"
+          },
+          "industrial": {
+            "roof": "#D0CDC5",
+            "line": "#BAB6AD",
+            "side": "#AAA69D"
+          }
+        },
+        "awning": {
+          "rose": "#C98F86",
+          "blue": "#8FA9C6",
+          "mustard": "#CBB884",
+          "green": "#9DB58A",
+          "plum": "#B79BB8"
+        },
+        "windowLight": null,
+        "zoneOverlay": {
+          "residential": "#B6CDA6",
+          "commercial": "#A9C9D0",
+          "industrial": "#CABAA4",
+          "school": "#E8CA82",
+          "hospital": "#DCAAA1",
+          "_note": "Tool overlay only (Zones tool, land-use toggle). Never tints the ground on real maps."
+        },
+        "speedZone": "#F2C14E"
+      },
+      "night": {
+        "background": "#171A22",
+        "ground": "#1E222B",
+        "lawn": "#222A2B",
+        "park": "#1F2A23",
+        "road": {
+          "local": "#3A3E48",
+          "collector": "#383C46",
+          "arterial": "#363A44"
+        },
+        "marking": "#9A9CA6",
+        "sidewalk": "#2A2E38",
+        "kerb": "#343844",
+        "paving": "#2B2F38",
+        "forecourt": "#2B2F38",
+        "rearLot": "#353841",
+        "parkingAsphalt": "#33363D",
+        "driveway": "#2C303A",
+        "hedge": "#2A3A2E",
+        "fence": "#3A3D44",
+        "plaza": "#2E323C",
+        "plantedBed": "#26352A",
+        "serviceBin": "#4A5A50",
+        "water": "#22324A",
+        "waterEdge": "#2B3D57",
+        "rail": {
+          "ballast": "#2E3038",
+          "line": "#5A5C66"
+        },
+        "wood": "#26382B",
+        "tree": {
+          "base": "#2B3F31",
+          "dark": "#24362A",
+          "highlight": "#34493A"
+        },
+        "field": {
+          "grass": "#25352A",
+          "line": "#4A5150"
+        },
+        "roof": {
+          "house": {
+            "terracotta": ["#4A3F3F", "#41373A", "#2B282C"],
+            "slate": ["#3C4252", "#353A49", "#262A35"],
+            "ochre": ["#4A4639", "#413D32", "#2D2A23"],
+            "stone": ["#4A433B", "#413B34", "#2C2824"],
+            "grey": ["#45413D", "#3D3936", "#2B2826"],
+            "_order": "[light pitch, dark pitch, side wall]"
+          },
+          "shop": {
+            "terracotta": "#4A3D3A",
+            "slate": "#3A4250",
+            "ochre": "#4A4536",
+            "sand": "#4A4239",
+            "rose": "#4A3C44",
+            "lilac": "#423E50",
+            "cream": "#47423A",
+            "parapet": "#2C2C31",
+            "side": "#202126",
+            "unit": "#55565C",
+            "largeRoofSet": ["terracotta", "slate", "ochre", "cream"]
+          },
+          "apartments": {
+            "roof": "#3D3B3A",
+            "parapet": "#2E2D2F",
+            "side": "#202024",
+            "unit": "#55565C"
+          },
+          "school": {
+            "roof": "#4A4433",
+            "dark": "#403B2D",
+            "side": "#2B271F"
+          },
+          "hospital": {
+            "roof": "#4A4848",
+            "side": "#2C2B2E",
+            "cross": "#B87B75"
+          },
+          "industrial": {
+            "roof": "#3B3B3D",
+            "line": "#333336",
+            "side": "#232326"
+          }
+        },
+        "awning": {
+          "rose": "#6B4A47",
+          "blue": "#3F5168",
+          "mustard": "#6A5C3A",
+          "green": "#475A3E",
+          "plum": "#5A4560"
+        },
+        "windowLight": "#FFD36E",
+        "zoneOverlay": {
+          "residential": "#B6CDA6",
+          "commercial": "#A9C9D0",
+          "industrial": "#CABAA4",
+          "school": "#E8CA82",
+          "hospital": "#DCAAA1",
+          "_note": "Tool overlay only (Zones tool, land-use toggle). Never tints the ground on real maps."
+        },
+        "speedZone": "#F2C14E"
+      }
+    },
+    "congestion": {
+      "day": {
+        "moving": "#25683F",
+        "slow": "#F2CD4F",
+        "crawling": "#E8833A",
+        "stopped": "#6E1A1A",
+        "stoppedDash": "#F8E9E0",
+        "casing": "#FFFFFF"
+      },
+      "night": {
+        "moving": "#186630",
+        "slow": "#F7E27A",
+        "crawling": "#F2994A",
+        "stopped": "#DE5F7F",
+        "stoppedDash": "#FFFFFF",
+        "casing": "#FFFFFF"
+      }
+    },
+    "signal": {
+      "day": {
+        "g": "#2E9E62",
+        "a": "#F0A630",
+        "r": "#DE4436"
+      },
+      "night": {
+        "g": "#3FCB7E",
+        "a": "#FFB840",
+        "r": "#FF5A4E"
+      },
+      "stopSign": "#D8433A",
+      "signalDisc": "#22212B"
+    },
+    "vehicle": {
+      "day": {
+        "carBodies": ["#3E6FCB", "#2A8C86", "#F2EFE8", "#6A5AB0", "#4B5360"],
+        "van": "#ECEAE4",
+        "truckCab": "#4E5A6E",
+        "trailer": "#F4F1EA",
+        "ambulance": "#FFFFFF",
+        "ambulanceStripe": "#D8433A",
+        "fireTruck": "#C8372D",
+        "towTruck": "#F2B233",
+        "towBed": "#4A4744",
+        "roadCrew": "#F28C28",
+        "pedestrian": "#3A3550",
+        "glass": "#2E3440",
+        "outline": "#22212B",
+        "brakeLight": "#FF3B30",
+        "indicator": "#F0A630",
+        "parked": "#B9BBB8",
+        "crashed": "#2F2B2A",
+        "brokenDownTriangle": "#F0A630",
+        "chaosTint": "#E0452F",
+        "flashBlue": "#3D8FF0",
+        "flashRed": "#E0483B",
+        "workLights": "#F0A630",
+        "headlightCone": null
+      },
+      "night": {
+        "carBodies": ["#3E6FCB", "#2A8C86", "#F2EFE8", "#6A5AB0", "#4B5360"],
+        "van": "#C9CCC6",
+        "truckCab": "#6E7A86",
+        "trailer": "#9DA3A8",
+        "ambulance": "#FFFFFF",
+        "fireTruck": "#C8372D",
+        "towTruck": "#F2B233",
+        "towBed": "#5A5850",
+        "roadCrew": "#F28C28",
+        "pedestrian": "#D4CEF2",
+        "glass": "#596273",
+        "outline": "#0B0C10",
+        "brakeLight": "#FF3B30",
+        "indicator": "#F0A630",
+        "parked": "#4E525B",
+        "crashed": "#B9B2AA",
+        "brokenDownTriangle": "#F0A630",
+        "chaosTint": "#E0452F",
+        "flashBlue": "#3D8FF0",
+        "flashRed": "#E0483B",
+        "headlightCone": "rgba(255,231,166,0.14)"
+      }
+    },
+    "overlay": {
+      "selection": "#2E64E0",
+      "selectionHalo": "#FFFFFF",
+      "hover": "rgba(46,100,224,0.35)",
+      "previewGhost": "rgba(46,100,224,0.55)",
+      "previewGhostRefused": "#C93A2E",
+      "snapTarget": "#2E64E0",
+      "pin": {
+        "danger": "#C2453A",
+        "warn": "#C98A1E",
+        "info": "#4F5B66",
+        "good": "#2F7A4F",
+        "stem": "#22212B"
+      },
+      "emote": {
+        "danger": "#C2453A",
+        "warn": "#C98A1E",
+        "info": "#4F5B66",
+        "good": "#2F7A4F",
+        "bubble": "#FFFFFF",
+        "outline": "#22212B"
+      },
+      "streetLightPool": "rgba(255,226,160,0.06)"
+    }
+  },
+  "space": {
+    "2xs": 2,
+    "xs": 4,
+    "sm": 6,
+    "md": 8,
+    "lg": 10,
+    "xl": 12,
+    "2xl": 16,
+    "3xl": 24,
+    "_unit": "pt"
+  },
+  "radius": {
+    "sm": 6,
+    "md": 12,
+    "lg": 16,
+    "card": 20,
+    "sheet": 26,
+    "bubble": [20, 20, 20, 6],
+    "pill": 999,
+    "_unit": "pt"
+  },
+  "border": {
+    "hairline": 1,
+    "control": 2,
+    "container": 2.5,
+    "_unit": "pt",
+    "_colour": "color.ui.ink"
+  },
+  "elevation": {
+    "chip": "0 3px 0 #22212B",
+    "card": "0 4px 0 #22212B",
+    "sheet": "0 5px 0 #22212B",
+    "dialog": "0 5px 0 #22212B",
+    "_note": "Hard offset shadows in ink, no blur. Map items have no shadows (performance)."
+  },
+  "typography": {
+    "family": {
+      "display": "Fredoka, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "body": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "mono": "ui-monospace, \"SF Mono\", Menlo, monospace"
+    },
+    "fredoka": {
+      "source": "self-hosted variable woff2, latin subset, wght 400–600",
+      "file": "/fonts/fredoka-latin-var.woff2",
+      "budgetKB": 24,
+      "display": "swap",
+      "fallbackMetrics": {
+        "family": "Fredoka Fallback",
+        "src": "local(\"Arial\")",
+        "sizeAdjust": "98%",
+        "ascentOverride": "97%",
+        "descentOverride": "24%"
+      },
+      "budget": "counts against the 370 KB total download budget, not the 92 KB JS entry budget"
+    },
+    "styles": {
+      "cardTitle": {
+        "family": "display",
+        "size": 22,
+        "weight": 600,
+        "lineHeight": 1.15
+      },
+      "sheetTitle": {
+        "family": "display",
+        "size": 20,
+        "weight": 600,
+        "lineHeight": 1.2
+      },
+      "hudValue": {
+        "family": "display",
+        "size": 16,
+        "weight": 600,
+        "lineHeight": 1,
+        "desktopSize": 17
+      },
+      "button": {
+        "family": "display",
+        "size": 16,
+        "weight": 600,
+        "lineHeight": 1,
+        "smallSize": 14
+      },
+      "chipTitle": {
+        "family": "display",
+        "size": 16,
+        "weight": 600,
+        "lineHeight": 1.2
+      },
+      "bubble": {
+        "family": "body",
+        "size": 16,
+        "weight": 500,
+        "lineHeight": 1.32,
+        "desktopSize": 17
+      },
+      "body": {
+        "family": "body",
+        "size": 15,
+        "weight": 400,
+        "lineHeight": 1.4
+      },
+      "small": {
+        "family": "body",
+        "size": 14,
+        "weight": 400,
+        "lineHeight": 1.4
+      },
+      "caption": {
+        "family": "body",
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.4
+      },
+      "capsLabel": {
+        "family": "body",
+        "size": 11,
+        "weight": 700,
+        "lineHeight": 1.2,
+        "letterSpacing": 1,
+        "transform": "uppercase"
+      },
+      "keyHint": {
+        "family": "mono",
+        "size": 11,
+        "weight": 600,
+        "lineHeight": 1,
+        "opacity": 0.55
+      },
+      "mapStreetLabel": {
+        "family": "body",
+        "size": 11,
+        "weight": 700,
+        "letterSpacing": 0.2,
+        "halo": "3px rgba(255,255,255,.85) day / #000 night"
+      }
+    },
+    "_unit": "pt"
+  },
+  "motion": {
+    "duration": {
+      "instant": 0,
+      "micro": 120,
+      "chip": 160,
+      "panel": 180,
+      "sheet": 220,
+      "gusHop": 240,
+      "mapFly": 600,
+      "toastHold": 4000,
+      "chipHold": 8000
+    },
+    "easing": {
+      "standard": "cubic-bezier(.2,.8,.2,1)",
+      "exit": "cubic-bezier(.4,0,1,1)",
+      "linear": "linear"
+    },
+    "reducedMotion": {
+      "panel": "fade 120ms",
+      "sheet": "fade 120ms",
+      "gusHop": "none (pose swap only)",
+      "mapFly": "cut (no pan animation)",
+      "pulse": "none; static red border",
+      "emotePop": "none"
+    },
+    "_unit": "ms"
+  },
+  "size": {
+    "touchTarget": 44,
+    "hudChip": {
+      "phone": 44,
+      "desktop": 48
+    },
+    "speedButton": {
+      "w": 44,
+      "h": 44
+    },
+    "bar": {
+      "phone": 60,
+      "desktop": 62
+    },
+    "buildButton": {
+      "phone": 46,
+      "desktop": 50
+    },
+    "iconButton": {
+      "phone": 46,
+      "desktop": 50
+    },
+    "gusButton": {
+      "phone": 62,
+      "desktop": 76
+    },
+    "toolTile": {
+      "phone": [null, 56],
+      "desktop": [74, 66]
+    },
+    "panelWidth": {
+      "desk": 420,
+      "deskS": 380,
+      "landscape": 340
+    },
+    "sheetMaxHeight": {
+      "phone": 720,
+      "tablet": 760
+    },
+    "tabletSheetWidth": 560,
+    "chipWidth": {
+      "phone": 340,
+      "landscape": 380,
+      "tablet": 440,
+      "desktop": 440
+    },
+    "meter": {
+      "phone": [52, 12],
+      "desktop": [110, 14]
+    },
+    "dialogWidth": 340,
+    "emoteBubble": {
+      "min": 22,
+      "max": 26
+    },
+    "pin": 30,
+    "_unit": "pt"
+  },
+  "editor": {
+    "dragThreshold": 6,
+    "longPressMs": 500,
+    "hoverDelayMs": 500,
+    "panStep": 80,
+    "panStepShiftMultiplier": 4,
+    "snapRadius": 22,
+    "overshootTrimM": 20,
+    "minRoadM": 10
+  },
+  "map": {
+    "_unit": "metres unless *Px",
+    "zoom": {
+      "farBelowPxPerM": 1.2,
+      "midBelowPxPerM": 1.6,
+      "detailFromPxPerM": 2,
+      "playDefault": 2.4,
+      "closeUp": 6,
+      "min": 0.25,
+      "max": 8
+    },
+    "laneWidth": {
+      "local": 3,
+      "collector": 3.3,
+      "arterial": 3.5
+    },
+    "defaultLanesEachWay": {
+      "local": 1,
+      "collector": 1,
+      "arterial": 2
+    },
+    "defaultSpeedKmh": {
+      "local": 40,
+      "collector": 50,
+      "arterial": 60
+    },
+    "minRoadWidthPx": {
+      "local": 3,
+      "collector": 4.5,
+      "arterial": 6.5
+    },
+    "sidewalk": 2.4,
+    "kerb": {
+      "width": 0.8,
+      "minPx": 0.3,
+      "fromPxPerM": 1.6
+    },
+    "marking": {
+      "width": "max(0.15 m, 0.7 px)",
+      "dash": [3, 6],
+      "centreDoubleGap": 0.44,
+      "centreTurnLane": "solid + dashed pair each side, 0.3 m apart"
+    },
+    "stopBar": {
+      "width": "max(0.45 m, 1.4 px)",
+      "setbackNoCrosswalk": 1.6,
+      "setbackWithCrosswalk": 4.5
+    },
+    "signalBar": {
+      "width": "max(0.9 m, 3 px)",
+      "perLane": true,
+      "laneGap": 0.4
+    },
+    "crosswalk": {
+      "depth": 3,
+      "stripe": 0.6,
+      "gap": 0.6
+    },
+    "arrow": {
+      "fromStopBar": 9,
+      "length": 6.4,
+      "strokePx": "max(0.3 m, 1 px)",
+      "fromPxPerM": 1.6
+    },
+    "stopSign": {
+      "radius": "max(1.2 m, 4.5 px)",
+      "offsetFromKerb": 1.4
+    },
+    "congestion": {
+      "band": "min(2.4 m, max(1.1 m, 4 px))",
+      "casingPx": 2.1,
+      "stoppedDash": [1.2, 3],
+      "stoppedDashWidth": 0.28,
+      "far": {
+        "perDirectionWidthOfRoad": 0.8,
+        "movingWidth": 0.36
+      }
+    },
+    "junction": {
+      "ends": "square at junctions, round only at dead ends",
+      "cornerRadius": null
+    },
+    "taper": {
+      "length": 20,
+      "source": "simulation lane geometry (turn-bay taper); the renderer draws lane edges from it and never tapers on its own"
+    },
+    "buildings": {
+      "heightFactor": {
+        "house": 1,
+        "garage": 0.6,
+        "shop": [1.3, 2.4, 3.4],
+        "apartments": 3,
+        "church": 2.6,
+        "other": 1.6
+      },
+      "sideOffset": [0.45, 1.3],
+      "gableRidge": "along OBB long axis, white 0.28 m at 45%, from 1.6 px/m",
+      "flatRoofInset": 0.7,
+      "roofUnitsFromPxPerM": 1.6
+    },
+    "forecourt": {
+      "buffer": 6,
+      "bufferNearArterial": 9,
+      "nearArterialM": 40,
+      "appliesTo": ["shop", "industrial", "school", "church"]
+    },
+    "parking": {
+      "stall": [2.75, 5.2],
+      "aisle": 6.6,
+      "parkedShare": 0.52
+    },
+    "streetTrees": {
+      "spacing": {
+        "arterial": 12,
+        "collector": 16,
+        "local": 20
+      },
+      "offsetFromRoadEdge": 1.15,
+      "radius": {
+        "arterial": 1.9,
+        "other": "2.2–2.8"
+      },
+      "clearOfJunction": {
+        "arterial": 16,
+        "other": 9
+      }
+    },
+    "awning": {
+      "depth": 1.5,
+      "inset": 0.6,
+      "share": 0.62
+    },
+    "emote": {
+      "bubblePx": "22–26",
+      "offsetPx": 6,
+      "capPhone": 6,
+      "capDesktop": 8,
+      "capAt4x": 4
+    },
+    "rail": {
+      "ballast": 4.6,
+      "gauge": 1.44
+    }
+  },
+  "checks": {
+    "textContrast": [
+      {
+        "text": "ink",
+        "background": "surface",
+        "fg": "#22212B",
+        "bg": "#FFFDF7",
+        "ratio": 15.64,
+        "body": "pass",
+        "large": "pass"
+      },
+      {
+        "text": "ink",
+        "background": "surfaceWarm",
+        "fg": "#22212B",
+        "bg": "#F1E7CF",
+        "ratio": 12.93,
+        "body": "pass",
+        "large": "pass"
+      },
+      {
+        "text": "textMuted",
+        "background": "surface",
+        "fg": "#5E5A6B",
+        "bg": "#FFFDF7",
+        "ratio": 6.55,
+        "body": "pass",
+        "large": "pass"
+      },
+      {
+        "text": "textMuted",
+        "background": "surfaceWarm",
+        "fg": "#5E5A6B",
+        "bg": "#F1E7CF",
+        "ratio": 5.42,
+        "body": "pass",
+        "large": "pass"
+      },
+      {
+        "text": "textFaint",
+        "background": "surface",
+        "fg": "#706C7C",
+        "bg": "#FFFDF7",
+        "ratio": 5,
+        "body": "pass",
+        "large": "pass"
+      },
+      {
+        "text": "onColor",
+        "background": "accent",
+        "fg": "#FFFFFF",
+        "bg": "#2E64E0",
+        "ratio": 5.23,
+        "body": "pass",
+        "large": "pass"
+      },
+      {
+        "text": "onColor",
+        "background": "good",
+        "fg": "#FFFFFF",
+        "bg": "#1E7F4F",
+        "ratio": 5,
+        "body": "pass",
+        "large": "pass"
+      },
+      {
+        "text": "onColor",
+        "background": "alarm",
+        "fg": "#FFFFFF",
+        "bg": "#C93A2E",
+        "ratio": 5.09,
+        "body": "pass",
+        "large": "pass"
+      },
+      {
+        "text": "onColor",
+        "background": "warn",
+        "fg": "#FFFFFF",
+        "bg": "#966A10",
+        "ratio": 4.81,
+        "body": "pass",
+        "large": "pass"
+      },
+      {
+        "text": "onColor",
+        "background": "ink",
+        "fg": "#FFFFFF",
+        "bg": "#22212B",
+        "ratio": 15.9,
+        "body": "pass",
+        "large": "pass"
+      },
+      {
+        "text": "gusYellow",
+        "background": "ink",
+        "fg": "#F2C14E",
+        "bg": "#22212B",
+        "ratio": 9.48,
+        "body": "pass",
+        "large": "pass"
+      },
+      {
+        "text": "alarmInk",
+        "background": "alarmTint",
+        "fg": "#8E2219",
+        "bg": "#FBE7E4",
+        "ratio": 7.38,
+        "body": "pass",
+        "large": "pass"
+      },
+      {
+        "text": "ink",
+        "background": "accentTint",
+        "fg": "#22212B",
+        "bg": "#EEF3FF",
+        "ratio": 14.31,
+        "body": "pass",
+        "large": "pass"
+      },
+      {
+        "text": "accent",
+        "background": "surface",
+        "fg": "#2E64E0",
+        "bg": "#FFFDF7",
+        "ratio": 5.14,
+        "body": "pass",
+        "large": "pass"
+      },
+      {
+        "text": "good",
+        "background": "surface",
+        "fg": "#1E7F4F",
+        "bg": "#FFFDF7",
+        "ratio": 4.91,
+        "body": "pass",
+        "large": "pass"
+      },
+      {
+        "text": "alarm",
+        "background": "surface",
+        "fg": "#C93A2E",
+        "bg": "#FFFDF7",
+        "ratio": 5,
+        "body": "pass",
+        "large": "pass"
+      },
+      {
+        "text": "ink",
+        "background": "divider",
+        "fg": "#22212B",
+        "bg": "#EEE6D2",
+        "ratio": 12.79,
+        "body": "pass",
+        "large": "pass"
+      }
+    ],
+    "graphicContrast": [
+      {
+        "item": "star",
+        "on": "surface",
+        "ratio": 2.26,
+        "note": "Stars are drawn with a 1.5 pt ink outline (sprite), so the shape boundary is ink on surface (15.6:1)."
+      },
+      {
+        "item": "goodBright",
+        "on": "surface",
+        "ratio": 3.14,
+        "note": "Meter fill and trip bar; ink outline around both."
+      },
+      {
+        "item": "warnBright",
+        "on": "surface",
+        "ratio": 1.96,
+        "note": "Meter fill only; the ink track outline carries the boundary."
+      },
+      {
+        "item": "disabled",
+        "on": "surface",
+        "ratio": 2.06,
+        "note": "Disabled controls are exempt (WCAG 1.4.11); they also lose their shadow and show \"not available\" in the tooltip."
+      },
+      {
+        "item": "ink",
+        "on": "surface",
+        "ratio": 15.64
+      }
+    ],
+    "congestionL": {
+      "day": {
+        "road": "#6C6E73",
+        "steps": [
+          {
+            "step": "moving",
+            "hex": "#25683F",
+            "Lnormal": 39,
+            "Ldeutan": 37.9,
+            "Lprotan": 40.5,
+            "aboveRoad": [-7.4, -8.4, -6.1]
+          },
+          {
+            "step": "slow",
+            "hex": "#F2CD4F",
+            "Lnormal": 83.5,
+            "Ldeutan": 84.9,
+            "Lprotan": 81.1,
+            "aboveRoad": [37.1, 38.6, 34.5]
+          },
+          {
+            "step": "crawling",
+            "hex": "#E8833A",
+            "Lnormal": 64.7,
+            "Ldeutan": 67.9,
+            "Lprotan": 59.3,
+            "aboveRoad": [18.3, 21.6, 12.7]
+          },
+          {
+            "step": "stopped",
+            "hex": "#6E1A1A",
+            "Lnormal": 24.1,
+            "Ldeutan": 26.9,
+            "Lprotan": 18.8,
+            "aboveRoad": [-22.3, -19.4, -27.8]
+          }
+        ]
+      },
+      "night": {
+        "road": "#363A44",
+        "steps": [
+          {
+            "step": "moving",
+            "hex": "#186630",
+            "Lnormal": 37.7,
+            "Ldeutan": 36.5,
+            "Lprotan": 39.3,
+            "aboveRoad": [13.3, 12.3, 14.6]
+          },
+          {
+            "step": "slow",
+            "hex": "#F7E27A",
+            "Lnormal": 89.7,
+            "Ldeutan": 90.6,
+            "Lprotan": 88,
+            "aboveRoad": [65.3, 66.4, 63.3]
+          },
+          {
+            "step": "crawling",
+            "hex": "#F2994A",
+            "Lnormal": 71,
+            "Ldeutan": 73.7,
+            "Lprotan": 66.3,
+            "aboveRoad": [46.6, 49.5, 41.6]
+          },
+          {
+            "step": "stopped",
+            "hex": "#DE5F7F",
+            "Lnormal": 57.3,
+            "Ldeutan": 60.9,
+            "Lprotan": 51.2,
+            "aboveRoad": [32.9, 36.7, 26.5]
+          }
+        ]
+      }
+    }
+  }
+}

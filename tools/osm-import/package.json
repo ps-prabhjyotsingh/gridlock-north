@@ -1,0 +1,29 @@
+{
+  "name": "@gridlock/osm-import",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "download": "node --import tsx scripts/download.ts",
+    "import-map": "node --import tsx scripts/import-map.ts",
+    "format": "prettier --write maps",
+    "postimport-map": "pnpm format"
+  },
+  "dependencies": {
+    "@gridlock/contracts": "workspace:*",
+    "@gridlock/geometry": "workspace:*",
+    "@gridlock/rules": "workspace:*",
+    "@gridlock/sim": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "vitest": "^5.0.5"
+  }
+}

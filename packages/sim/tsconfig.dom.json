@@ -1,0 +1,8 @@
+{
+  // Apps type-check sim source with DOM libs (Vite bundles it as source), so it must compile there too.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2023", "DOM", "DOM.Iterable"]
+  },
+  "include": ["src"]
+}

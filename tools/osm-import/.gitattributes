@@ -1,0 +1,3 @@
+data/*.gz binary
+maps/*.json gitlab-generated
+maps/*.svg gitlab-generated

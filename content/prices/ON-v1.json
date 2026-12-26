@@ -1,0 +1,69 @@
+{
+  "id": "ON-v1",
+  "version": "0.1.0",
+  "roadBedPerMetre": {
+    "local": 3000,
+    "collector": 4000,
+    "arterial": 4500
+  },
+  "lanePerMetre": 700,
+  "controls": {
+    "stop": 2000,
+    "all_way_stop": 12000,
+    "signal": 300000,
+    "roundabout": 1500000
+  },
+  "signalPlanChange": 5000,
+  "refundShare": 0.25,
+  "notes": [
+    {
+      "item": "roadBedPerMetre.local",
+      "note": "Built up from Oakville's 2024 unit prices for a 20 m wide street: curbs, 1.5 m sidewalks on both sides, a storm sewer with catch basins, streetlights and sodded boulevards, plus its allowances for design, site supervision and contingency. That comes to about $3,000 a metre; it is our estimate, as we found no published all-in price for a new local street.",
+      "url": "https://www.oakville.ca/getmedia/d3281a16-e00f-4b13-a7b1-e84a80e8aac9/transportation-roads-transportation-master-plan-appendix-r-cost-assessment.pdf"
+    },
+    {
+      "item": "roadBedPerMetre.collector",
+      "note": "Barrie's 2019 master plan prices a new two-lane collector at $2,581 a metre before about 60% for contingency, design and administration. Taking out two lanes, adding those allowances and about 30% for inflation to 2026 (our estimate) gives about $4,000.",
+      "url": "https://www.barrie.ca/sites/default/files/2022-07/BarrieTMPAppH_Costing_20190612.pdf"
+    },
+    {
+      "item": "roadBedPerMetre.arterial",
+      "note": "The same Barrie table prices arterials of four to seven lanes; with their lanes taken out, the bed (a wider road allowance, a bigger storm sewer, a median on the widest) works out to $3,800–4,700 a metre in 2026 dollars. We took the upper end because arterials in the game are the wide ones.",
+      "url": "https://www.barrie.ca/sites/default/files/2022-07/BarrieTMPAppH_Costing_20190612.pdf"
+    },
+    {
+      "item": "lanePerMetre",
+      "note": "In Barrie's table one more lane on the same road allowance adds about $330 a metre (2019), or about $700 with allowances and inflation. A 3.5 m lane of asphalt on granular base at Oakville's 2024 prices comes to about the same.",
+      "url": "https://www.barrie.ca/sites/default/files/2022-07/BarrieTMPAppH_Costing_20190612.pdf"
+    },
+    {
+      "item": "controls.stop",
+      "note": "Two stop signs on the minor road at about $410 each installed (Oakville's 2024 unit price), plus stop bars, the by-law change and staff time, rounded up. An estimate: towns pay for stop signs from operating budgets and rarely publish a figure.",
+      "url": "https://www.oakville.ca/getmedia/d3281a16-e00f-4b13-a7b1-e84a80e8aac9/transportation-roads-transportation-master-plan-appendix-r-cost-assessment.pdf"
+    },
+    {
+      "item": "controls.all_way_stop",
+      "note": "A 2019 Toronto staff report put an all-way stop at about $10,000 for the signs, pavement markings and the curb ramps and walkways for accessible crossings. We added about 20% for inflation.",
+      "url": "https://www.toronto.ca/legdocs/mmis/2019/sc/bgrd/backgroundfile-124339.pdf"
+    },
+    {
+      "item": "controls.signal",
+      "note": "A June 2026 Toronto staff report estimates about $300,000 for a new signal at Dufferin and Florence Streets, and Oakville's 2024 unit price is $290,000 before allowances. Toronto's website quotes $180,000–250,000 and Ottawa budgeted $500,000 for one in 2018, so $300,000 sits in the middle.",
+      "url": "https://www.toronto.ca/legdocs/mmis/2026/te/bgrd/backgroundfile-288481.pdf"
+    },
+    {
+      "item": "controls.roundabout",
+      "note": "A single-lane roundabout at Highway 21 and Turner Street in Southampton cost $1.5 million in 2026, by the contractor's figure. Bigger ones cost more (Waterloo Region budgeted $2.3 million for a partly two-lane one in 2022), so this is the small-town end, about five times a signal.",
+      "url": "https://www.millergroup.ca/projects/southampton-roundabout/"
+    },
+    {
+      "item": "signalPlanChange",
+      "note": "Toronto spent about $4,000 an intersection in 2014 to review and retime its signals, counting consultant, contractor and staff costs. With inflation that is about $5,000.",
+      "url": "https://www.toronto.ca/legdocs/mmis/2015/ex/bgrd/backgroundfile-77391.pdf"
+    },
+    {
+      "item": "refundShare",
+      "note": "A game choice, not a sourced number: in real life removing a road or signal costs money rather than paying any back. A quarter back softens mistakes without making build-and-demolish free."
+    }
+  ]
+}

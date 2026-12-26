@@ -1,0 +1,131 @@
+{
+  "id": "ON-weekday-v1",
+  "version": "0.1.0",
+  "demand": {
+    "kind": "trips",
+    "flows": [
+      {
+        "purpose": "commute",
+        "from": { "landUses": ["residential"], "size": "population" },
+        "to": { "landUses": ["commercial", "industrial", "school", "hospital"], "size": "jobs" },
+        "tripsPerDay": 0.25,
+        "profile": [
+          [21600, 0],
+          [27000, 1],
+          [30600, 1],
+          [34200, 0.1],
+          [39600, 0]
+        ],
+        "decayM": 1500
+      },
+      {
+        "purpose": "commute",
+        "from": { "landUses": ["commercial", "industrial", "school", "hospital"], "size": "jobs" },
+        "to": { "landUses": ["residential"], "size": "population" },
+        "tripsPerDay": 0.5,
+        "profile": [
+          [50400, 0],
+          [55800, 0.7],
+          [61200, 1],
+          [66600, 0.6],
+          [72000, 0]
+        ],
+        "decayM": 1500
+      },
+      {
+        "purpose": "school",
+        "from": { "landUses": ["residential"], "size": "population" },
+        "to": { "landUses": ["school"], "size": "jobs" },
+        "tripsPerDay": 0.035,
+        "profile": [
+          [29700, 0],
+          [30600, 1],
+          [31500, 0]
+        ],
+        "decayM": 800,
+        "returnAfterS": 10
+      },
+      {
+        "purpose": "school",
+        "from": { "landUses": ["residential"], "size": "population" },
+        "to": { "landUses": ["school"], "size": "jobs" },
+        "tripsPerDay": 0.035,
+        "profile": [
+          [54000, 0],
+          [54900, 1],
+          [55800, 0]
+        ],
+        "decayM": 800,
+        "returnAfterS": 60
+      },
+      {
+        "purpose": "errand",
+        "from": { "landUses": ["residential"], "size": "population" },
+        "to": { "landUses": ["commercial"], "size": "jobs" },
+        "tripsPerDay": 0.28,
+        "profile": [
+          [25200, 0.4],
+          [34200, 0.6],
+          [43200, 1],
+          [50400, 0.7],
+          [63000, 1],
+          [75600, 0]
+        ],
+        "decayM": 1000,
+        "returnAfterS": 120
+      }
+    ]
+  },
+  "notes": [
+    {
+      "item": "overall",
+      "note": "Car-driver trips on a weekday, the trips that put a car on the road. TTS 2022 counts 1.25 car-driver trips per person a day across its area (1.34 per person aged 11 and over; 1.44 in 2016). With 0.49 jobs a resident, these five flows add up to about 1.2 a resident (round trips count twice), a little under, because the game's towns are closed: trips that would leave town are left out.",
+      "url": "https://dmg.utoronto.ca/wp-content/uploads/2025/10/2022-TTS-Trends-in-Trip-Rates-v2.5.pdf"
+    },
+    {
+      "item": "mix",
+      "note": "Decided 2026-10-28: about 60% commute, 20% school drop-off and 20% errands in the morning rush. With these rates, trips due from 7:00 to 9:30 come to about 59% commute, 20% school and 21% errands (round trips count twice). TTS 2022 has home-based work at 38% of AM-peak trips (50% in 2016), school 28% (19%) and discretionary 27% (22%), counting every mode; commutes are a larger share of car trips, since many school trips are walked or bussed.",
+      "url": "https://dmg.utoronto.ca/wp-content/uploads/2025/08/2022-TTS-Travel-Summaries-GTHA-v5.pdf"
+    },
+    {
+      "item": "flows[0].tripsPerDay",
+      "note": "Morning commute, 0.25 a resident: about 0.49 jobs per resident (York Region 2024: 623,680 jobs, 1,279,529 people) times 0.53 work trips per worker a day (TTS 2022, down from 0.75 in 2016 with working from home), nearly all by car in a suburban town. Lower it for a town with good transit.",
+      "url": "https://yorkmain.acquiaedge.net/media/124421/download"
+    },
+    {
+      "item": "flows[0].profile",
+      "note": "Decided 2026-10-28: the morning peak runs 7:30-8:30 and eases by 9:30, ramping up from 6:00. TTS's busiest hour starts around 7:40 (2011 data, read off a chart).",
+      "url": "https://dmg.utoronto.ca/wp-content/uploads/2022/06/tts2011_presentation.pdf"
+    },
+    {
+      "item": "flows[1].tripsPerDay",
+      "note": "Evening commute home, 0.5 a job: brings back the morning's 0.25 commuters a resident when a town has about 0.49 jobs per resident (the GTHA's 2051 forecast is 0.48). A town with fewer jobs a resident sends fewer home than left.",
+      "url": "https://ontario.ca/document/growth-plan-greater-golden-horseshoe/schedules"
+    },
+    {
+      "item": "flows[1].profile",
+      "note": "Decided 2026-10-28: a broader, lower afternoon peak, 15:30-18:30, highest at 17:00. TTS's afternoon peak period (15:00-18:59) holds 35% of the day's trips against 22% for 6:00-8:59.",
+      "url": "https://dmg.utoronto.ca/wp-content/uploads/2025/08/2022-TTS-Travel-Summaries-GTHA-v5.pdf"
+    },
+    {
+      "item": "flows[2]",
+      "note": "School drop-off, 0.035 a resident, a round trip with a brief stop (10 sim seconds, about 2.5 game minutes at 15x). TTS 2022 has 'drop off a passenger' as 3.8% of all trips, about 0.08 a person a day for every purpose; school runs are about half. Drop-offs fall 8:15-8:45 (decided 2026-10-28) for a bell near 8:45, as at Durham's and Peel's schools.",
+      "url": "https://dmg.utoronto.ca/wp-content/uploads/2025/08/2022-TTS-Fall-vs-Spring-v2.2.pdf"
+    },
+    {
+      "item": "flows[3]",
+      "note": "School pick-up, the same rate at the afternoon bell: parents set off 15:00-15:30 (decided 2026-10-28), wait about 15 game minutes (60 sim seconds at 15x) and drive home. Elementary days often end at 15:15, as at Durham's Sir Albert Love.",
+      "url": "https://www.dcdsb.ca/sal/our-programs-services/academics"
+    },
+    {
+      "item": "flows[4]",
+      "note": "Errands, 0.28 round trips a resident: discretionary trips are 39-47% of all trips in TTS (2016-2022), about 0.55 car-driver trips a person, or 0.28 round trips. Quiet in the morning, highest at noon and 17:30 (decided 2026-10-28), with about 30 game minutes at the shops (120 sim seconds at 15x).",
+      "url": "https://dmg.utoronto.ca/wp-content/uploads/2025/08/2022-TTS-Travel-Summaries-GTHA-v5.pdf"
+    },
+    {
+      "item": "decayM",
+      "note": "Real car trips are long: TTS's median is 5.7 km straight-line (7.4 km in the morning peak), and the 2016 Census median car commute in the Toronto area is 11 km. A game town is at most 1.5 km across, so most of those trips would leave it. Within town, these distances spread trips across the map, leaning a little toward nearby places: schools and shops nearer (800 m, 1,000 m) than jobs (1,500 m).",
+      "url": "https://www150.statcan.gc.ca/n1/pub/75-006-x/2019001/article/00002-eng.htm"
+    }
+  ]
+}

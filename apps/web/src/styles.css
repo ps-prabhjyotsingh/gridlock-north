@@ -1,0 +1,2913 @@
+/*
+ * Tokens (`--color-ink`, `--space-md`, `--type-button-size`, …) come from
+ * theme/design-tokens.css, generated from the design handoff. This file adds
+ * only what the handoff gives as prose, and the M1 layout's own sizes.
+ */
+:root {
+  /* 03-components.md › Shared states: the focus ring and its gap, and a press that sinks into its shadow. */
+  --focus-ring: 3px;
+  --focus-gap: 2px;
+  --press-depth: 3px;
+  --motion-press: 80ms;
+  /* The M1 layout's sizes. B26 and B27 replace the parts that use them. */
+  --m1-switch-width: 36px;
+  --m1-switch-height: 20px;
+  --m1-switch-thumb: 16px;
+  --m1-tool-icon: 20px;
+  --m1-tool-stroke: 1.5px;
+  --m1-stars: 20px;
+  --m1-message-width: 320px;
+  --m1-message-height: 160px;
+  --m1-dialog-width: 440px;
+  --m1-result-stars: 44px;
+  /*
+   * The HUD and the play bar (04-screens.md › Layout by size), at the phone's
+   * sizes. Wide screens change them in one place, at the end of this file.
+   */
+  --hud-chip: var(--size-hud-chip-phone);
+  --hud-inset: var(--space-lg);
+  --hud-gap: var(--space-sm);
+  /* A chip's side padding and the gap inside it; the stars' size (03-components.md: 17 on phones). */
+  --hud-pad: var(--space-lg);
+  --hud-chip-gap: var(--space-sm);
+  --hud-stars: var(--type-hud-value-desktop-size);
+  /* Rows of chips: two on the narrowest phones. What sits under the HUD starts below them. */
+  --hud-rows: 1;
+  --hud-value-size: var(--type-hud-value-size);
+  --hud-meter-width: var(--size-meter-phone-w);
+  --hud-meter-height: var(--size-meter-phone-h);
+  --hud-goal-width: 26ch;
+  --hud-menu-width: calc(5 * var(--size-touch-target));
+  --hud-menu-row: var(--size-hud-chip-desktop);
+  --hud-icon-stroke: 2px;
+  --bar-height: var(--size-bar-phone);
+  --bar-inset: var(--space-xl);
+  --bar-icon-button: var(--size-icon-button-phone);
+  --bar-build: var(--size-build-button-phone);
+  /*
+   * The Build tray (03-components.md): upright, a heading row over the tiles,
+   * as wide as a phone lets it be and a sheet's width on a tablet. Its height
+   * is spelt out so a toast can sit above it.
+   */
+  --tray-width: var(--size-tablet-sheet-width);
+  --tray-inset: var(--space-lg);
+  --tray-pad: var(--space-xl);
+  --tray-tile: var(--size-tool-tile-phone-h);
+  --tray-pin: calc(2 * var(--size-touch-target));
+  --tray-pin-visual: calc(var(--size-touch-target) - var(--space-lg));
+  --tray-height: calc(
+    2 * var(--space-xl) + 2 * var(--border-container) + var(--size-touch-target) + var(--space-md) +
+      var(--tray-tile)
+  );
+  /* On its side or on a desk the tray is one row, tiles then Pin; the tiles are up to a desk tile wide. */
+  --tray-row-width: calc(
+    7 * var(--size-tool-tile-desktop-w) + var(--space-md) + var(--tray-pin) + 2 * var(--tray-pad) +
+      2 * var(--border-container)
+  );
+  --tray-row-height: calc(2 * var(--space-xl) + 2 * var(--border-container) + var(--tray-tile));
+  /* 1 while the tray is open over the map: what sits above the play bar then sits above the tray. */
+  --tray-open: 0;
+  /*
+   * The card (03-components.md › Cards and panels). Over the map it sits
+   * `--card-bottom` up from the bottom: above the play bar, or, where a card
+   * hides the bar, just above the screen's edge. `--card-hud-rows` is how
+   * many rows of chips it must stay under.
+   */
+  --card-pad: var(--space-2xl);
+  --card-quote: calc(var(--size-touch-target) + var(--space-sm));
+  --card-chip: calc(var(--size-touch-target) - var(--space-sm));
+  --card-width: var(--size-panel-width-desk-s);
+  --card-max-height: var(--size-sheet-max-height-phone);
+  --card-bottom: calc(var(--bar-height) + 2 * var(--bar-inset) + env(safe-area-inset-bottom, 0px));
+  --card-hud-rows: 1;
+  /* How tall the open card is: the card itself sets this on the page (ContextPanel.tsx). */
+  --card-height: 0px;
+  /* Gus's button: bigger on a desk (further down). His bubble stands beside it. */
+  --gus-size: var(--size-gus-button-phone);
+  --legend-swatch: var(--space-xl);
+  /* A legend swatch's colour: each step sets its own, from `--color-congestion-*`. */
+  --swatch: transparent;
+  /* The result chip's state colour and width: each state and screen size sets its own. */
+  --chip-tone: var(--color-ink);
+  --chip-width: var(--size-chip-width-phone);
+  /* 03-components.md › Banners: the ! disc; the chip's border pulses for 1 s, the map's edge for 2 s. */
+  --banner-disc: calc(var(--space-3xl) + var(--space-2xs));
+  --pulse-chip: 1s;
+  --pulse-edge: 2s;
+  --edge-glow: var(--space-xl);
+  /* 03-components.md › Loading veil: 260 wide. A load after the first waits this long before it shows. */
+  --veil-width: 260px;
+  /* 03-components.md › Gus bubble, 04-screens.md: 360 wide on a landscape phone (420 on a desk). */
+  --gus-bubble-width-landscape: 360px;
+  --veil-delay: 400ms;
+}
+/* Fredoka 600 for titles, numbers and buttons, served from this site (see theme/fonts/README.md). */
+@font-face {
+  font-family: 'Fredoka';
+  src: url('./theme/fonts/fredoka-latin-600.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+  unicode-range:
+    U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2013-2014, U+2018-201A,
+    U+201C-201D, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2212;
+}
+* {
+  box-sizing: border-box;
+}
+.bench-running,
+.bench-results {
+  position: absolute;
+  z-index: 1;
+  margin: var(--space-sm);
+  padding: var(--space-md);
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+}
+.bench-running {
+  pointer-events: none;
+  font-size: var(--type-caption-size);
+}
+.bench-announcement {
+  position: absolute;
+  width: var(--border-hairline);
+  height: var(--border-hairline);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.bench-results {
+  inset: 0;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.bench-results button {
+  margin: var(--space-xs);
+}
+.bench-results textarea {
+  width: 100%;
+  min-height: var(--m1-message-height);
+  font: inherit;
+}
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+body {
+  background: var(--color-map-background);
+  color: var(--color-ink);
+  font-family: var(--type-body-family);
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-line-height);
+}
+/* Display type: titles, numbers and buttons. Never under 13 points, never for paragraphs. */
+h2,
+h3,
+button,
+.stars,
+.hud-chip {
+  font-family: var(--type-button-family);
+  font-weight: var(--type-button-weight);
+  line-height: 1.2;
+}
+/* For screen readers only: a chip's name, where the design shows just its value. */
+.sr-only {
+  position: absolute;
+  width: var(--border-hairline);
+  height: var(--border-hairline);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/*
+ * Shared control states (03-components.md): surface fill, a 2 pt ink border
+ * and a hard shadow; warmer under a mouse; pressed, the control sinks into its
+ * shadow; disabled, it loses the shadow and fades.
+ */
+button {
+  min-width: var(--size-touch-target);
+  min-height: var(--size-touch-target);
+  border: var(--border-control) solid var(--color-ink);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: var(--elevation-chip);
+  font-size: var(--type-button-size);
+  transition:
+    transform var(--motion-press) var(--ease-standard),
+    box-shadow var(--motion-press) var(--ease-standard);
+}
+@media (hover: hover) {
+  button:hover:not(
+      :disabled,
+      [aria-disabled='true'],
+      [aria-pressed='true'],
+      [aria-checked='true']
+    ) {
+    background: var(--color-surface-warm);
+  }
+}
+button:active:not(:disabled) {
+  transform: translateY(var(--press-depth));
+  box-shadow: none;
+}
+button:disabled,
+button[aria-disabled='true'] {
+  color: var(--color-disabled);
+  border-color: var(--color-border-soft);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+/* Keyboard focus: a 3 pt accent ring outside the border, with a 2 pt gap. */
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+canvas:focus-visible {
+  outline: var(--focus-ring) solid var(--color-accent);
+  outline-offset: var(--focus-gap);
+}
+button[aria-pressed='true'] {
+  background: var(--color-accent);
+  color: var(--color-on-color);
+}
+/* On a dark fill the ring takes the lighter accent, so it still shows. */
+button[aria-pressed='true']:focus-visible,
+.context-panel [aria-checked='true']:focus-visible {
+  outline-color: var(--color-accent-ring);
+}
+/*
+ * The card (03-components.md › Cards and panels; 04-screens.md › Cards): what
+ * was tapped, or the tool in hand. Its header and its quote row stay put and
+ * its body scrolls between them.
+ *
+ * Here, on phones and tablets, it is a sheet over the bottom of the map: 10
+ * points in from the edges, up to 560 wide and 720 tall (760 on a tablet),
+ * and never over the chips. It sits above the play bar. A phone has no room
+ * for both unless the player is building (the bar has Done and Undo), so a
+ * card opened by a tap hides the bar there. Landscape phones and desks dock
+ * the card beside the map instead (further down).
+ */
+.context-panel {
+  position: relative;
+  grid-area: map;
+  align-self: end;
+  justify-self: center;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  width: min(100% - 2 * var(--space-lg), var(--size-tablet-sheet-width));
+  /* Its width is always set, so it can be a container: the tools' names inside size to it. */
+  container: card / inline-size;
+  min-height: 0;
+  max-height: min(
+    var(--card-max-height),
+    100% - var(--card-bottom) - var(--space-md) -
+      (
+        max(var(--hud-inset), env(safe-area-inset-top)) + var(--card-hud-rows) *
+          (var(--hud-chip) + var(--hud-gap))
+      )
+  );
+  margin-bottom: var(--card-bottom);
+  overflow: hidden;
+  background: var(--color-surface);
+  border: var(--border-container) solid var(--color-ink);
+  border-radius: var(--radius-sheet);
+  box-shadow: var(--elevation-sheet);
+  animation: panel-up var(--motion-sheet) var(--ease-standard);
+}
+.app-shell:has(.context-panel) {
+  /* A toast, which sits above the play bar, sits above the card instead. */
+  --lift: calc(var(--card-bottom) + var(--card-height) + var(--space-md));
+}
+/* The legend has no place to go above a tall card: it steps aside (its switch is in the ⋯ menu). */
+.app-shell:has(.context-panel) .legend {
+  visibility: hidden;
+}
+.app-shell:has(.context-panel):not([data-building]) {
+  --card-bottom: max(var(--space-lg), env(safe-area-inset-bottom));
+}
+.app-shell:has(.context-panel):not([data-building]) .play-bar {
+  visibility: hidden;
+}
+/* A tablet has the room: its bar stays, and its sheet may be taller. */
+@media (min-width: 600px) {
+  :root {
+    --card-max-height: var(--size-sheet-max-height-tablet);
+  }
+  .app-shell:has(.context-panel):not([data-building]) {
+    --card-bottom: calc(
+      var(--bar-height) + 2 * var(--bar-inset) + env(safe-area-inset-bottom, 0px)
+    );
+  }
+  .app-shell:has(.context-panel):not([data-building]) .play-bar {
+    visibility: visible;
+  }
+}
+/* The chips take two rows on a screen under 390 wide, and three under 240 (further down). */
+@media (max-width: 389px) {
+  :root {
+    --card-hud-rows: 2;
+  }
+}
+@media (max-width: 239px) {
+  :root {
+    --card-hud-rows: 3;
+  }
+}
+/* In the card's place when it could not be downloaded: what happened, and the ways on. */
+.panel-failed {
+  padding: var(--card-pad);
+}
+.panel-failed p {
+  margin: 0 0 var(--space-md);
+}
+.panel-failed-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.card-head {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--card-pad) var(--card-pad) var(--space-md);
+}
+.card-titles {
+  min-width: 0;
+}
+.card-head h2 {
+  margin: 0;
+  font-family: var(--type-card-title-family);
+  font-weight: var(--type-card-title-weight);
+  font-size: var(--type-card-title-size);
+  line-height: var(--type-card-title-line-height);
+  overflow-wrap: anywhere;
+}
+/* The title takes focus when the card opens, for screen readers. A mouse or a
+   finger sees no ring on it; the keyboard sees where it is, as on any control. */
+.card-head h2:focus {
+  outline: none;
+}
+.card-head h2:focus-visible {
+  outline: var(--focus-ring) solid var(--color-accent);
+  outline-offset: var(--focus-gap);
+  border-radius: var(--radius-sm);
+}
+.card-sub {
+  margin: var(--space-2xs) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--type-small-size);
+}
+.card-close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-touch-target);
+  height: var(--size-touch-target);
+  padding: 0;
+  border-radius: var(--radius-pill);
+  box-shadow: none;
+}
+/* Presets or Full controls: two segments in one track, the chosen one raised. */
+.segment {
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2xs);
+  margin: 0 var(--card-pad) var(--space-md);
+  padding: var(--space-2xs);
+  background: var(--color-divider);
+  border-radius: var(--radius-pill);
+}
+.segment button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: var(--tray-pin-visual);
+  padding: 0 var(--space-md);
+  background: transparent;
+  border-color: transparent;
+  border-radius: var(--radius-pill);
+  box-shadow: none;
+  font-size: var(--type-button-small-size);
+}
+.segment button[aria-pressed='true'] {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border-color: var(--color-ink);
+}
+.segment button[aria-pressed='true']:focus-visible {
+  outline-color: var(--color-accent);
+}
+.segment button:active:not(:disabled) {
+  transform: none;
+}
+.card-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 var(--card-pad) var(--card-pad);
+}
+.card-body > :first-child {
+  margin-top: 0;
+}
+/*
+ * Card states (03-components.md › Cards and panels). Loading: rows in the
+ * divider colour stand in for the content until the sim's first answer is in
+ * (a moment at most, so they do not pulse). Gone: a card whose car has left
+ * the map says so, with Close.
+ */
+.card-skeleton {
+  display: grid;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+.card-skeleton i {
+  height: var(--space-xl);
+  background: var(--color-divider);
+  border-radius: var(--radius-sm);
+}
+.card-skeleton i:nth-child(2) {
+  width: 80%;
+}
+.card-skeleton i:last-child {
+  width: 55%;
+}
+.card-ended p {
+  margin: 0 0 var(--space-xl);
+}
+/*
+ * The quote row (03-components.md › Quote, confirm, refusal): Cancel, and the
+ * button that builds, with the price on it. Green when the price is in; the
+ * disabled fill while the cost is checked and when the edit is refused.
+ */
+.card-foot {
+  flex: none;
+  display: grid;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--card-pad) var(--card-pad);
+  border-top: var(--border-hairline) solid var(--color-border-soft);
+}
+.card-foot p {
+  margin: 0;
+}
+.quote-row {
+  display: flex;
+  gap: var(--space-md);
+}
+.quote-row button {
+  min-height: var(--card-quote);
+  padding: 0 var(--space-2xl);
+  border-radius: var(--radius-pill);
+}
+.quote-button {
+  flex: 1;
+  min-width: 0;
+}
+.quote-button[data-state='ready'] {
+  background: var(--color-good);
+  color: var(--color-on-color);
+}
+.quote-button[data-state='ready']:focus-visible {
+  outline-color: var(--color-good-bright);
+}
+@media (hover: hover) {
+  .quote-button[data-state='ready']:hover:not(:disabled) {
+    background: var(--color-good);
+    filter: brightness(1.08);
+  }
+}
+.quote-button:disabled {
+  background: var(--color-divider);
+  border-color: var(--color-border-soft);
+  color: var(--color-text-muted);
+}
+.refusal {
+  padding: var(--space-md) var(--space-xl);
+  background: var(--color-alarm-tint);
+  color: var(--color-alarm-ink);
+  border-radius: var(--radius-md);
+}
+.quote-note {
+  color: var(--color-text-muted);
+  font-size: var(--type-caption-size);
+  text-align: center;
+}
+.card-remove {
+  margin-top: var(--space-md);
+}
+/*
+ * Preset chips (03-components.md › Preset chip): pills in a row that wraps;
+ * 38 points to look at in a 44-point target; the chosen one in accent.
+ */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-md);
+}
+.chip {
+  position: relative;
+  min-height: var(--card-chip);
+  margin-block: calc((var(--size-touch-target) - var(--card-chip)) / 2);
+  padding: 0 var(--space-2xl);
+  border-radius: var(--radius-pill);
+  box-shadow: none;
+  font-size: var(--type-button-small-size);
+}
+.chip::after {
+  content: '';
+  position: absolute;
+  inset: calc((var(--card-chip) - var(--size-touch-target)) / 2 - var(--border-control)) 0;
+}
+.chip:active:not(:disabled) {
+  transform: none;
+}
+/* A line of small print in a card: what a preset gives, how a tool is used. */
+.card-note {
+  margin: var(--space-sm) 0;
+  color: var(--color-text-muted);
+  font-size: var(--type-small-size);
+}
+.context-panel dl {
+  margin: var(--space-sm) 0;
+}
+.context-panel dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+.context-panel dd {
+  margin: 0;
+  text-align: right;
+}
+.control-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.switch-track {
+  display: inline-flex;
+  align-items: center;
+  width: var(--m1-switch-width);
+  height: var(--m1-switch-height);
+  padding: var(--border-control);
+  border-radius: var(--radius-pill);
+  background: var(--color-text-muted);
+}
+.switch-track > span {
+  width: var(--m1-switch-thumb);
+  height: var(--m1-switch-thumb);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+}
+[aria-checked='true'] .switch-track {
+  justify-content: flex-end;
+  background: var(--color-accent);
+}
+.roads-panel fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.roads-panel label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-block: var(--space-sm);
+}
+.roads-panel select,
+.roads-panel input {
+  min-height: var(--size-touch-target);
+  min-width: var(--size-touch-target);
+  font: inherit;
+  color: var(--color-ink);
+  background: var(--color-surface);
+  border: var(--border-control) solid var(--color-ink);
+  border-radius: var(--radius-sm);
+  padding: var(--space-sm);
+}
+/* A two-part switch inside a card's body (the lanes' two directions) keeps the body's own margins. */
+.card-body .segment {
+  margin-inline: 0;
+}
+.lanes-list {
+  margin: var(--space-md) 0;
+  padding-left: 0;
+  list-style: none;
+  font-size: var(--type-small-size);
+}
+/*
+ * The lanes grid (03-components.md › Lanes): a row for each lane, a column
+ * for each way it can let traffic go, each cell a 44-point toggle that is
+ * green where the way is open; at the row's end, taking the lane away.
+ */
+.lanes-grid {
+  width: 100%;
+  margin-block: var(--space-md);
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: var(--space-sm) var(--space-sm);
+  font-size: var(--type-small-size);
+}
+.lanes-grid thead th {
+  color: var(--color-text-muted);
+  font-weight: var(--type-caps-label-weight);
+  font-size: var(--type-caps-label-size);
+  letter-spacing: var(--type-caps-label-letter-spacing);
+  text-transform: uppercase;
+}
+.lanes-grid tbody th {
+  font-family: var(--type-button-family);
+  font-weight: var(--type-button-weight);
+  text-align: left;
+  white-space: nowrap;
+}
+.lanes-grid td {
+  padding: 0;
+}
+/* The lane's name takes what the three toggles and the remove button leave. */
+.lanes-grid tr > :first-child {
+  width: 32%;
+}
+.lanes-grid tr > :last-child {
+  width: var(--size-touch-target);
+}
+/* A narrow card (any phone's sheet, a landscape phone's panel): four 44-point
+   columns leave the names little room, and the caps headings would run into
+   each other ("STRAIGHTRIGHT" at 390). The headings go out of sight (each
+   toggle shows its arrow and says its name to a screen reader), the gaps
+   close up and a name may wrap. */
+@container card (max-width: 399px) {
+  /* Sized by the toggles, not the (hidden) headings: each column as narrow as its toggle. */
+  .lanes-grid {
+    table-layout: auto;
+    border-spacing: var(--space-2xs) var(--space-xs);
+  }
+  .lanes-grid td {
+    width: 1%;
+  }
+  .lanes-grid thead th {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .lanes-grid tr > :first-child {
+    width: auto;
+  }
+  .lanes-grid tbody th {
+    white-space: normal;
+  }
+}
+.lane-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0;
+  box-shadow: none;
+  color: var(--color-disabled);
+  border-color: var(--color-border-soft);
+}
+.lane-cell[aria-pressed='true'] {
+  background: var(--color-good);
+  border-color: var(--color-ink);
+  color: var(--color-on-color);
+}
+.lane-cell[aria-pressed='true']:focus-visible {
+  outline-color: var(--color-good-bright);
+}
+.lane-cell:active:not(:disabled),
+.lane-remove:active:not(:disabled) {
+  transform: none;
+}
+.lane-remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--color-text-muted);
+}
+.lane-remove:disabled {
+  border-color: transparent;
+}
+/* A turn bay's length: its name, the stepper, and moving it to the other side. */
+.lanes-bay {
+  display: grid;
+  gap: var(--space-sm);
+  margin-block: var(--space-md);
+  font-family: var(--type-button-family);
+  font-weight: var(--type-button-weight);
+  font-size: var(--type-button-small-size);
+}
+.lanes-bay .chip {
+  justify-self: start;
+}
+/*
+ * A stepper: less, the value, more, in one outlined pill (03-components.md ›
+ * Lanes, Signal timing). Each end is a 44-point target.
+ */
+.stepper {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  border: var(--border-control) solid var(--color-ink);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.stepper-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+.stepper-button:disabled {
+  border-color: transparent;
+}
+.stepper-button:active:not(:disabled) {
+  transform: none;
+}
+.stepper-value {
+  text-align: center;
+  font-family: var(--type-button-family);
+  font-weight: var(--type-button-weight);
+  font-size: var(--type-button-small-size);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/*
+ * Signal timing (03-components.md › Signal timing). One cycle as a strip:
+ * each phase takes its share of the width, and inside it its green, amber
+ * and all-red theirs. Then a row for each phase; under Full controls the
+ * open one shows its steppers and its arrows.
+ */
+.cycle-line {
+  display: flex;
+  justify-content: space-between;
+  margin: var(--space-md) 0 var(--space-xs);
+  color: var(--color-text-muted);
+  font-size: var(--type-small-size);
+}
+.cycle-line strong {
+  color: var(--color-ink);
+  font-family: var(--type-button-family);
+  font-weight: var(--type-button-weight);
+}
+.cycle-strip {
+  display: flex;
+  height: var(--space-3xl);
+  overflow: hidden;
+  border: var(--border-control) solid var(--color-ink);
+  border-radius: var(--radius-sm);
+}
+.cycle-phase {
+  display: flex;
+  min-width: 0;
+  flex-basis: 0;
+}
+.cycle-phase + .cycle-phase {
+  border-left: var(--border-hairline) solid var(--color-ink);
+}
+.cycle-phase i {
+  flex-basis: 0;
+  min-width: 0;
+  font-style: normal;
+}
+.cycle-phase [data-part='green'] {
+  display: grid;
+  place-items: center;
+  background: var(--color-good);
+  color: var(--color-on-color);
+  font-family: var(--type-button-family);
+  font-weight: var(--type-button-weight);
+  font-size: var(--type-caption-size);
+}
+.cycle-phase [data-part='amber'] {
+  background: var(--color-warn-bright);
+}
+.cycle-phase [data-part='red'] {
+  background: var(--color-alarm);
+}
+/* The open phase stands out in the strip: the others fade back. */
+.cycle-strip:has([data-open]) .cycle-phase:not([data-open]) {
+  opacity: 0.45;
+}
+.phases {
+  display: grid;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0;
+  padding: 0;
+  list-style: none;
+}
+.phase {
+  border: var(--border-control) solid var(--color-border-soft);
+  border-radius: var(--radius-md);
+}
+.phase[data-open] {
+  border-color: var(--color-accent);
+}
+.phase-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-md);
+  width: 100%;
+  min-height: var(--size-touch-target);
+  padding: var(--space-sm) var(--space-xl);
+  background: none;
+  border: 0;
+  box-shadow: none;
+  text-align: left;
+  font-family: var(--type-button-family);
+  font-weight: var(--type-button-weight);
+  font-size: var(--type-button-small-size);
+}
+button.phase-head:active:not(:disabled) {
+  transform: none;
+}
+.phase-number {
+  display: grid;
+  place-items: center;
+  width: var(--space-3xl);
+  height: var(--space-3xl);
+  background: var(--color-divider);
+  border-radius: var(--radius-pill);
+  font-size: var(--type-caption-size);
+}
+.phase[data-open] .phase-number {
+  background: var(--color-accent);
+  color: var(--color-on-color);
+}
+/* A name may begin with a side of the compass, written small in a sentence elsewhere. */
+.phase-name::first-letter {
+  text-transform: uppercase;
+}
+.phase-timing {
+  color: var(--color-text-muted);
+  font-family: var(--type-body-family);
+  font-weight: var(--type-body-weight);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.phase-body {
+  display: grid;
+  gap: var(--space-md);
+  padding: 0 var(--space-xl) var(--space-xl);
+}
+/* The three times side by side, each a label over its stepper; one under another where the card is narrow. */
+.phase-times {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(calc(3 * var(--size-touch-target)), 1fr));
+  gap: var(--space-md);
+}
+.phase-times > div {
+  display: grid;
+  gap: var(--space-xs);
+  color: var(--color-text-muted);
+  font-size: var(--type-caption-size);
+}
+/* One road's arrows in the open phase: its name, then left, straight, right. */
+.phase-from {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(3, var(--size-touch-target));
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--type-small-size);
+}
+.road-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+.context-panel [aria-checked='true'] {
+  background: var(--color-accent);
+  color: var(--color-on-color);
+}
+@keyframes panel-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes panel-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes panel-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.app-shell {
+  height: 100dvh;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  grid-template-areas: 'map';
+}
+/*
+ * The HUD (04-screens.md): chips floating over the top of the map, a group at
+ * each end. It shares the map's grid cell; the space between the groups lets
+ * presses through to the map.
+ */
+.hud {
+  grid-area: map;
+  align-self: start;
+  z-index: 3;
+  container: hud / inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--hud-gap);
+  min-width: 0;
+  padding: var(--hud-inset);
+  padding-top: max(var(--hud-inset), env(safe-area-inset-top));
+  padding-right: max(var(--hud-inset), env(safe-area-inset-right));
+  pointer-events: none;
+}
+/* Only the chips take presses: the gaps between them belong to the map. */
+.hud-group {
+  display: flex;
+  align-items: center;
+  gap: var(--hud-gap);
+  min-width: 0;
+  pointer-events: none;
+}
+/* If the two groups can't share a row (the narrowest phones), the right one takes a second row, still on the right. */
+.hud-right {
+  margin-left: auto;
+}
+.hud-chip,
+.goals,
+.hud-menu {
+  pointer-events: auto;
+}
+.hud-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hud-chip-gap);
+  height: var(--hud-chip);
+  min-width: var(--hud-chip);
+  min-height: 0;
+  padding: 0 var(--hud-pad);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border: var(--border-control) solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--elevation-chip);
+  font-size: var(--hud-value-size);
+  white-space: nowrap;
+}
+.hud-icon {
+  flex: none;
+  width: var(--m1-tool-icon);
+  height: var(--m1-tool-icon);
+  stroke-width: var(--hud-icon-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.stars {
+  font-size: var(--hud-stars);
+  color: var(--color-star);
+}
+.chip-label {
+  font-family: var(--type-caps-label-family);
+  font-weight: var(--type-caps-label-weight);
+  font-size: var(--type-caption-size);
+  color: var(--color-text-muted);
+}
+/*
+ * The compact HUD, which is the default: the meter alone, joined to the stars
+ * as one chip, and the money short ("$2.4M"). The wide form, at the end of
+ * this file, adds the meter's name and percentage and the money in full.
+ */
+.chip-label,
+.chip-value,
+.goal-now,
+.money-full,
+.money-tiny {
+  display: none;
+}
+.chip-value {
+  min-width: 4ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.hud-left {
+  gap: 0;
+}
+.hud-left .stars-button {
+  padding-right: var(--space-xs);
+  border-right: 0;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.hud-left .goals + .gridlock-chip {
+  padding-left: var(--space-xs);
+  border-left: 0;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+/* Near full, the chip's border pulses in the alarm colour: on phones, the stars' half with it. */
+.gridlock-chip[data-state='alarm'],
+.hud-left:has(.gridlock-chip[data-state='alarm']) .stars-button {
+  border-color: var(--color-alarm);
+  animation: chip-pulse var(--pulse-chip) var(--ease-standard) infinite alternate;
+}
+@keyframes chip-pulse {
+  to {
+    border-color: var(--color-alarm-tint);
+  }
+}
+/* 04-screens.md › Empty: on the blank lot, Build pulses once to say where to start. */
+.app-shell[data-pulse-build] .build-button {
+  animation: build-pulse var(--pulse-chip) var(--ease-standard) 2 alternate;
+}
+@keyframes build-pulse {
+  to {
+    transform: scale(1.08);
+  }
+}
+.clock strong {
+  font-variant-numeric: tabular-nums;
+}
+.clock[data-paused] {
+  background: var(--color-alarm);
+  color: var(--color-on-color);
+}
+.clock .hud-icon {
+  width: var(--type-small-size);
+  height: var(--type-small-size);
+}
+.goals,
+.hud-menu {
+  position: relative;
+}
+.menu-button {
+  justify-content: center;
+  padding: 0;
+  width: var(--hud-chip);
+}
+.menu-button[aria-expanded='true'] {
+  background: var(--color-ink);
+  color: var(--color-on-color);
+}
+.menu-list {
+  position: absolute;
+  top: calc(100% + var(--space-md));
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  width: max-content;
+  min-width: var(--hud-menu-width);
+  max-width: calc(100vw - 2 * var(--hud-inset));
+  padding: var(--space-xs);
+  background: var(--color-surface);
+  border: var(--border-control) solid var(--color-ink);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elevation-card);
+}
+.menu-list button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  min-height: var(--hud-menu-row);
+  text-align: left;
+  border-color: transparent;
+  box-shadow: none;
+}
+/*
+ * The play bar (03-components.md): the speeds as one track, then Undo and
+ * Redo, floating over the bottom of the map. Its dock shares the map's grid
+ * cell and knows how wide the map is, so the bar can drop a speed where a
+ * panel leaves the map very narrow.
+ */
+.play-dock {
+  grid-area: map;
+  align-self: end;
+  z-index: 2;
+  container: dock / inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  pointer-events: none;
+}
+.play-bar {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  height: var(--bar-height);
+  max-width: calc(100% - 2 * var(--bar-inset));
+  margin: var(--bar-inset);
+  padding: 0 var(--space-sm);
+  background: var(--color-surface);
+  border: var(--border-control) solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--elevation-card);
+}
+/*
+ * Build (03-components.md › Play bar): it takes the room the bar has to
+ * spare on a phone. Closed, it is the bar's one accent button (`primary`);
+ * open, it is ink with "Done". Its key, B, shows on desks.
+ */
+.build-button {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  height: var(--bar-build);
+  padding: 0 var(--space-2xl);
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+.build-button[data-open] {
+  background: var(--color-ink);
+  color: var(--color-on-color);
+}
+/* Nothing to build on yet, or a run that has ended: no accent. */
+.build-button:disabled {
+  background: var(--color-surface);
+}
+.build-button[data-open]:focus-visible {
+  outline-color: var(--color-accent-ring);
+}
+.build-long,
+.tool-key {
+  display: none;
+}
+/* A key's hint (desks only): Build's B, and each tool's number. */
+.tool-key {
+  font-family: var(--type-key-hint-family);
+  font-weight: var(--type-key-hint-weight);
+  font-size: var(--type-key-hint-size);
+  line-height: var(--type-key-hint-line-height);
+  opacity: var(--type-key-hint-opacity);
+}
+.build-button .tool-key {
+  padding: var(--space-2xs) var(--space-xs);
+  border: var(--border-hairline) solid currentColor;
+  border-radius: var(--radius-sm);
+  opacity: 0.7;
+}
+/*
+ * The Build tray (03-components.md › Build tray): a sheet above the play bar
+ * with the seven tools as tiles. Upright, "Build", a hint and Pin sit in a
+ * row above the tiles, which share the tray's width; wide screens (below) lay
+ * the tiles and Pin out in one row.
+ */
+.build-tray {
+  pointer-events: auto;
+  display: grid;
+  grid-template:
+    'title hint pin' var(--size-touch-target)
+    'tools tools tools' var(--tray-tile)
+    / auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-md);
+  width: calc(100% - 2 * var(--tray-inset));
+  max-width: var(--tray-width);
+  padding: var(--space-xl) var(--tray-pad);
+  background: var(--color-surface);
+  border: var(--border-container) solid var(--color-ink);
+  border-radius: var(--radius-card);
+  box-shadow: var(--elevation-sheet);
+  animation: panel-fade var(--motion-sheet) var(--ease-standard);
+}
+.tray-title {
+  grid-area: title;
+  font-family: var(--type-button-family);
+  font-weight: var(--type-button-weight);
+  font-size: var(--type-chip-title-size);
+}
+.tray-hint {
+  grid-area: hint;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-text-muted);
+  font-size: var(--type-small-size);
+}
+/* Pin: 34 points to look at inside a 44-point target; pinned, it is ink. */
+.tray-pin {
+  grid-area: pin;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-width: var(--tray-pin);
+  min-height: var(--tray-pin-visual);
+  padding: 0 var(--space-xl);
+  border-radius: var(--radius-pill);
+  box-shadow: none;
+  font-size: var(--type-button-small-size);
+}
+/* The target: Pin's box inside its border is 30 points, and this adds 8 above and below. */
+.tray-pin::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--space-md)) 0;
+}
+.tray-pin[aria-pressed='true'] {
+  background: var(--color-ink);
+}
+.tray-pin .hud-icon {
+  width: var(--space-2xl);
+  height: var(--space-2xl);
+}
+.tray-tools {
+  grid-area: tools;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  height: 100%;
+}
+/*
+ * A tile: its icon over its name, plain until it is the tool in hand. The
+ * names are smaller than display type may go, so they are body type; a long
+ * one ("Junctions") may run a little past its tile, which has no outline.
+ */
+.tool-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  font-family: var(--type-caps-label-family);
+  font-weight: var(--type-button-weight);
+  font-size: var(--type-caps-label-size);
+  white-space: nowrap;
+}
+.tool-tile:active:not(:disabled) {
+  transform: none;
+}
+.tool-tile:disabled,
+.tool-tile[aria-disabled='true'] {
+  border-color: transparent;
+}
+.tool-tile .tool-key {
+  position: absolute;
+  top: var(--space-xs);
+  right: var(--space-sm);
+}
+.time-controls {
+  display: flex;
+  gap: var(--space-2xs);
+  padding: var(--space-2xs);
+  background: var(--color-divider);
+  border-radius: var(--radius-pill);
+}
+.speed {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-speed-button-w);
+  height: var(--size-speed-button-h);
+  padding: 0;
+  background: transparent;
+  border-color: transparent;
+  border-radius: var(--radius-pill);
+  box-shadow: none;
+}
+.speed:active:not(:disabled) {
+  transform: none;
+}
+.speed:disabled {
+  border-color: transparent;
+}
+/* The chosen speed is green; paused is red, like the clock. */
+.speed[aria-pressed='true'] {
+  background: var(--color-good);
+}
+.speed[data-speed='0'][aria-pressed='true'] {
+  background: var(--color-alarm);
+}
+.history {
+  display: flex;
+  gap: var(--space-sm);
+}
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--bar-icon-button);
+  height: var(--bar-icon-button);
+  padding: 0;
+  border-radius: var(--radius-pill);
+}
+/* Phones and landscape have Undo only: Redo is in the ⋯ menu, and on a hold of Undo. */
+.icon-button.redo {
+  display: none;
+}
+/*
+ * The gridlock meter (03-components.md): an ink-outlined track, so the outline
+ * carries the boundary whatever the fill colour; green under half, amber from
+ * half, red from 85%; a mark at half.
+ */
+.gridlock-meter {
+  position: relative;
+  flex: none;
+  width: var(--hud-meter-width);
+  height: var(--hud-meter-height);
+  box-sizing: content-box;
+  overflow: hidden;
+  background: var(--color-meter-track);
+  border: var(--border-control) solid var(--color-ink);
+  border-radius: var(--radius-pill);
+}
+.gridlock-fill {
+  height: 100%;
+  background: var(--color-good-bright);
+  transition: width var(--motion-chip) var(--ease-standard);
+}
+.gridlock-meter[data-state='warn'] .gridlock-fill {
+  background: var(--color-warn-bright);
+}
+.gridlock-meter[data-state='alarm'] .gridlock-fill {
+  background: var(--color-alarm);
+}
+.gridlock-half {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: var(--border-control);
+  background: var(--color-ink);
+  opacity: 0.45;
+}
+/* Goal stars: a chip that opens the level's goals under it; wide screens name a goal beside the stars. */
+.goal-now {
+  max-width: var(--hud-goal-width);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--type-body-family);
+  font-weight: var(--type-caps-label-weight);
+  font-size: var(--type-small-size);
+}
+.goal-list {
+  position: absolute;
+  top: calc(100% + var(--space-md));
+  left: 0;
+  z-index: 3;
+  width: max-content;
+  max-width: min(var(--m1-message-width), calc(100vw - 2 * var(--space-xl)));
+  padding: var(--space-xl);
+  background: var(--color-surface);
+  border: var(--border-control) solid var(--color-ink);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elevation-card);
+}
+.goal-rows {
+  display: grid;
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--type-body-size);
+}
+.goal-rows li {
+  display: flex;
+  gap: var(--space-md);
+  align-items: baseline;
+}
+.goal-mark {
+  color: var(--color-star-off);
+  font-size: var(--m1-stars);
+  line-height: 1;
+}
+.goal-rows li[data-met='true'] .goal-mark {
+  color: var(--color-star);
+}
+.goal-text small {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: var(--type-caption-size);
+}
+/* Warnings over the map: gridlock at half and near full, and "this run is over". */
+.run-banner {
+  position: absolute;
+  /* Under the HUD's chips, however many rows they take. */
+  top: calc(
+    max(var(--hud-inset), env(safe-area-inset-top)) + var(--hud-rows) *
+      (var(--hud-chip) + var(--hud-gap)) + var(--space-sm)
+  );
+  left: 50%;
+  z-index: 2;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+  width: max-content;
+  max-width: calc(100% - 2 * var(--space-xl));
+  padding: var(--space-md) var(--space-xl);
+  background: var(--color-surface);
+  border: var(--border-control) solid var(--color-ink);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elevation-chip);
+}
+/* 03-components.md › Gridlock banner: a warn fill at half, an alarm fill near full, each with its ! disc. */
+.run-banner[data-state='warn'] {
+  background: var(--color-warn-bright);
+}
+.run-banner[data-state='alarm'] {
+  background: var(--color-alarm);
+  color: var(--color-on-color);
+}
+.banner-disc {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--banner-disc);
+  height: var(--banner-disc);
+  background: var(--color-ink);
+  color: var(--color-on-color);
+  border-radius: var(--radius-pill);
+  font-family: var(--type-button-family);
+  font-weight: var(--type-button-weight);
+  line-height: 1;
+}
+.run-banner[data-state='alarm'] .banner-disc {
+  background: var(--color-on-color);
+  color: var(--color-alarm);
+}
+.run-banner strong {
+  display: block;
+  font-family: var(--type-button-family);
+  font-weight: var(--type-button-weight);
+}
+.run-banner div span {
+  font-size: var(--type-small-size);
+}
+/*
+ * The result chip's slot under the HUD, and the banners below it
+ * (04-screens.md: banners stack under the chip slot). The column spans the
+ * map so the map's edge glow still covers it; only its contents take taps.
+ */
+.map-alerts {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-top: calc(
+    max(var(--hud-inset), env(safe-area-inset-top)) + var(--hud-rows) *
+      (var(--hud-chip) + var(--hud-gap)) + var(--space-sm)
+  );
+  pointer-events: none;
+}
+.map-alerts > :not(.gridlock-edge) {
+  pointer-events: auto;
+}
+.map-alerts .run-banner {
+  position: static;
+  transform: none;
+}
+/* 03-components.md › Result chip: the state's colour on its disc, border and shadow. */
+.result-chip-slot {
+  --chip-tone: var(--color-ink);
+  --chip-width: var(--size-chip-width-phone);
+  display: flex;
+  justify-content: center;
+  width: min(var(--chip-width), 100% - 2 * var(--space-xl));
+}
+.result-chip-slot[data-tone='good'] {
+  --chip-tone: var(--color-good);
+}
+.result-chip-slot[data-tone='alarm'] {
+  --chip-tone: var(--color-alarm);
+}
+.result-chip-slot[data-tone='warn'] {
+  --chip-tone: var(--color-warn);
+}
+.result-chip-slot[data-tone='muted'] {
+  --chip-tone: var(--color-text-muted);
+}
+.result-chip {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  width: 100%;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-surface);
+  border: var(--border-control) solid var(--chip-tone);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 var(--press-depth) 0 var(--chip-tone);
+  animation: chip-in var(--motion-chip) var(--ease-standard);
+}
+.result-chip-disc,
+.result-chip-pill {
+  flex: none;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: var(--radius-pill);
+}
+.result-chip-disc {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+.result-chip-disc span,
+.result-chip-pill span {
+  display: grid;
+  place-items: center;
+  width: var(--banner-disc);
+  height: var(--banner-disc);
+  border-radius: var(--radius-pill);
+  background: var(--chip-tone);
+  color: var(--color-on-color);
+  line-height: 1;
+}
+.result-chip-pill {
+  border-color: var(--chip-tone);
+  box-shadow: 0 var(--press-depth) 0 var(--chip-tone);
+  animation: panel-fade var(--motion-chip) var(--ease-standard);
+}
+.result-chip-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+  padding-top: var(--space-xs);
+}
+.result-chip-text strong {
+  font-family: var(--type-button-family);
+  font-weight: var(--type-button-weight);
+  font-size: var(--type-button-size);
+}
+.result-chip-text > span {
+  color: var(--color-text-muted);
+  font-size: var(--type-small-size);
+}
+.result-chip-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  padding-top: var(--space-xs);
+}
+.result-chip-action {
+  background: var(--chip-tone);
+  border-color: var(--chip-tone);
+  color: var(--color-on-color);
+}
+@keyframes chip-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--space-md)));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (orientation: landscape) and (max-height: 499px) {
+  .result-chip-slot {
+    --chip-width: var(--size-chip-width-landscape);
+  }
+}
+@media (min-width: 600px) and (min-height: 500px) {
+  .result-chip-slot {
+    --chip-width: var(--size-chip-width-tablet);
+  }
+}
+/* Near full, the map's edge glows red (03-components.md › Gridlock banner). */
+.gridlock-edge {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  box-shadow: inset 0 0 var(--edge-glow) var(--space-xs) var(--color-alarm);
+  animation: edge-pulse var(--pulse-edge) var(--ease-standard) infinite alternate;
+}
+@keyframes edge-pulse {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* The brief before a level, the result after it, and the rewind question. */
+.run-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: var(--space-2xl);
+  background: var(--color-scrim);
+}
+.run-dialog {
+  display: grid;
+  gap: var(--space-xl);
+  width: min(100%, var(--m1-dialog-width));
+  max-height: 100%;
+  overflow: auto;
+  padding: var(--space-3xl);
+  background: var(--color-surface);
+  border: var(--border-container) solid var(--color-ink);
+  border-radius: var(--radius-card);
+  box-shadow: var(--elevation-card);
+  animation: panel-fade var(--motion-chip) var(--ease-standard);
+}
+.run-dialog h2,
+.run-dialog h3,
+.run-dialog p {
+  margin: 0;
+}
+.run-dialog h2 {
+  font-size: var(--type-card-title-size);
+}
+.run-dialog h3 {
+  font-size: var(--type-chip-title-size);
+}
+.run-tip {
+  color: var(--color-text-muted);
+  font-size: var(--type-small-size);
+}
+/* The brief's how-to-play: three short numbered steps. */
+.brief-how {
+  display: grid;
+  gap: var(--space-sm);
+  margin: 0;
+  padding-left: var(--space-2xl);
+  font-size: var(--type-small-size);
+}
+/*
+ * What is happening at a junction (03-components.md › Corner card): tags for
+ * how many wait and how long, and the WHY box when the sim can name a cause.
+ */
+.why {
+  display: grid;
+  gap: var(--space-md);
+  margin-block: var(--space-md);
+}
+.why p,
+.why h3 {
+  margin: 0;
+}
+.why-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.why-tags span {
+  padding: var(--space-xs) var(--space-lg);
+  background: var(--color-divider);
+  border-radius: var(--radius-pill);
+  font-family: var(--type-button-family);
+  font-weight: var(--type-button-weight);
+  font-size: var(--type-small-size);
+}
+/* How bad it is: the first tag, filled. */
+.why-tags .why-state {
+  color: var(--color-on-color);
+}
+.why-state[data-state='jammed'] {
+  background: var(--color-congestion-stopped);
+}
+.why-state[data-state='slow'] {
+  background: var(--color-warn);
+}
+/* The WHY box: the pin's pictogram in a disc, then the sentence. A busy corner's is an outline. */
+.why-box {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-xl);
+  padding: var(--space-xl);
+  border: var(--border-control) dashed var(--color-border-soft);
+  border-radius: var(--radius-md);
+}
+.why-box > div {
+  display: grid;
+  gap: var(--space-xs);
+}
+.why-box[data-kind='cause'] {
+  background: var(--color-alarm-tint);
+  border-color: transparent;
+  color: var(--color-alarm-ink);
+}
+.why-glyph {
+  width: var(--banner-disc);
+  height: var(--banner-disc);
+  padding: var(--space-xs);
+  background: var(--color-ink);
+  border-radius: var(--radius-pill);
+  fill: none;
+  stroke: var(--color-warn-bright);
+  stroke-width: var(--hud-icon-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.why-box h3 {
+  font-family: var(--type-caps-label-family);
+  font-weight: var(--type-caps-label-weight);
+  font-size: var(--type-caps-label-size);
+  letter-spacing: var(--type-caps-label-letter-spacing);
+  text-transform: uppercase;
+}
+.why-box[data-kind='busy'] h3 {
+  font-family: var(--type-button-family);
+  font-weight: var(--type-button-weight);
+  font-size: var(--type-button-small-size);
+  letter-spacing: 0;
+  text-transform: none;
+}
+/*
+ * The queue table (03-components.md › Queue table): each road in, its queue
+ * as a bar and a number, the wait and the walkers. Desks and tablets only:
+ * a phone's card has no room for it (04-screens.md › Cards).
+ */
+.queues {
+  display: none;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--type-small-size);
+}
+.queues th {
+  font-weight: var(--type-body-weight);
+  text-align: left;
+}
+.queues thead th {
+  padding-bottom: var(--space-xs);
+  color: var(--color-text-muted);
+  font-weight: var(--type-caps-label-weight);
+  font-size: var(--type-caps-label-size);
+  letter-spacing: var(--type-caps-label-letter-spacing);
+  text-transform: uppercase;
+}
+.queues tbody tr {
+  border-top: var(--border-hairline) solid var(--color-border-soft);
+}
+.queues td,
+.queues tbody th {
+  padding: var(--space-md) 0;
+}
+.queues td,
+.queues thead th:not(:first-child) {
+  padding-left: var(--space-xl);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* The queued column: a bar up to 44 points long, then the count. */
+.queues td:nth-child(2) {
+  width: calc(var(--size-touch-target) + var(--space-3xl));
+}
+.queue-bar {
+  display: inline-block;
+  max-width: var(--size-touch-target);
+  height: var(--space-sm);
+  margin-right: var(--space-sm);
+  vertical-align: middle;
+  background: var(--color-congestion-crawling);
+  border-radius: var(--radius-pill);
+}
+@media (min-width: 600px) and (min-height: 500px) {
+  .queues {
+    display: table;
+  }
+}
+/*
+ * A junction's fixes (03-components.md › Corner card: "Try here"): up to
+ * three tiles in a row, each a name, the road it is for, and its price; the
+ * one being priced below is in accent.
+ */
+.fixes {
+  display: grid;
+  gap: var(--space-md);
+  margin-block: var(--space-md);
+}
+.fixes h3 {
+  margin: 0;
+  font-size: var(--type-button-size);
+}
+.fix-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+.fix-tile {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--space-2xs);
+  min-width: 0;
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  box-shadow: none;
+  text-align: left;
+  font-family: var(--type-body-family);
+  font-weight: var(--type-body-weight);
+  font-size: var(--type-caption-size);
+  overflow-wrap: anywhere;
+}
+.fix-tile strong {
+  font-family: var(--type-button-family);
+  font-weight: var(--type-button-weight);
+  font-size: var(--type-button-small-size);
+  line-height: 1.2;
+}
+.fix-tile[aria-pressed='true'] {
+  background: var(--color-accent-tint);
+  color: var(--color-ink);
+  border-color: var(--color-accent);
+  box-shadow: 0 var(--space-xs) 0 var(--color-accent);
+}
+.fix-tile[aria-pressed='true']:focus-visible {
+  outline-color: var(--color-accent);
+}
+.fix-tile:active:not(:disabled) {
+  transform: none;
+}
+/*
+ * A car or walker's card (03-components.md › Vehicle / walker card): what it
+ * is doing, in a sentence; then its trip as a bar, the time the trip takes on
+ * empty roads and, past that, the time stuck.
+ */
+.agent-card {
+  display: grid;
+  gap: var(--space-md);
+}
+.agent-card p {
+  margin: 0;
+}
+.agent-doing {
+  font-size: var(--type-body-size);
+}
+/* 03-components.md › Vehicle / walker card: its picture beside what it is doing. */
+.agent-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+}
+.vehicle-tile {
+  flex: none;
+  background: var(--color-surface-warm);
+  border-radius: var(--radius-md);
+}
+.trip {
+  display: grid;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+.trip h3 {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin: 0;
+  font-size: var(--type-button-small-size);
+}
+.trip h3 span {
+  color: var(--color-text-muted);
+  font-family: var(--type-body-family);
+  font-weight: var(--type-body-weight);
+  font-variant-numeric: tabular-nums;
+}
+.trip-bar {
+  display: flex;
+  height: var(--space-xl);
+  overflow: hidden;
+  border: var(--border-control) solid var(--color-ink);
+  border-radius: var(--radius-pill);
+}
+.trip-bar i {
+  flex-basis: 0;
+  min-width: 0;
+}
+.trip-bar [data-part='empty'] {
+  background: var(--color-good);
+}
+.trip-bar [data-part='stuck'] {
+  background: var(--color-alarm);
+}
+.trip strong {
+  color: var(--color-alarm-ink);
+  font-weight: var(--type-caps-label-weight);
+}
+/* "Or set it up yourself · Full controls ›": a line of small print with a link at its end. */
+.card-more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin: var(--space-md) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--type-small-size);
+}
+.card-link {
+  padding: 0 var(--space-md);
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--color-accent);
+  font-size: var(--type-button-small-size);
+}
+/*
+ * The incident list (03-components.md › Incident list + explainer): the
+ * run's incidents, newest first, a rule between them. Each has its title, a
+ * "Why did that happen?" box, what is known of it, a row for each thing that
+ * followed, and "Show on map".
+ */
+.incidents {
+  display: grid;
+  gap: var(--space-xl);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.incident {
+  display: grid;
+  gap: var(--space-md);
+  padding-bottom: var(--space-xl);
+  border-bottom: var(--border-hairline) solid var(--color-divider);
+}
+.incident:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.incident > h3 {
+  margin: 0;
+  font-family: var(--type-button-family);
+  font-weight: var(--type-button-weight);
+  font-size: var(--type-button-small-size);
+}
+.incident .why-box h4,
+.incident .why-box p,
+.incident .why-tags {
+  margin: 0;
+}
+.incident .why-box h4 {
+  font-family: var(--type-caps-label-family);
+  font-weight: var(--type-caps-label-weight);
+  font-size: var(--type-caps-label-size);
+  letter-spacing: var(--type-caps-label-letter-spacing);
+  text-transform: uppercase;
+}
+.incident-rows {
+  display: grid;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--type-small-size);
+}
+.incident-rows li {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  gap: var(--space-md);
+  align-items: baseline;
+}
+.incident-rows time {
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.incident-rows strong {
+  font-family: var(--type-caps-label-family);
+  font-weight: var(--type-caps-label-weight);
+  font-size: var(--type-caps-label-size);
+  letter-spacing: var(--type-caps-label-letter-spacing);
+  text-transform: uppercase;
+}
+.incident .card-link {
+  justify-self: start;
+  min-height: var(--size-touch-target);
+  padding-left: 0;
+}
+/*
+ * Gus (03-components.md › Gus; 04-screens.md): his head in a round button at
+ * the map's bottom left, above the play bar, with a badge for the incidents
+ * going on. It opens the incident list. Where a card lies over the map (a
+ * phone, a tablet) he steps aside while one is open, and while Build is.
+ */
+.gus-button {
+  grid-area: map;
+  align-self: end;
+  justify-self: start;
+  position: relative;
+  z-index: 2;
+  width: var(--gus-size);
+  height: var(--gus-size);
+  margin: 0 0
+    calc(
+      var(--bar-height) + 2 * var(--bar-inset) + var(--space-md) + env(safe-area-inset-bottom, 0px)
+    )
+    max(var(--hud-inset), env(safe-area-inset-left));
+  padding: 0;
+  border-radius: var(--radius-pill);
+}
+.gus-button .gus {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+/* 05-interactions.md › Motion: turning alarmed is one 240 ms hop (reduced motion: the pose just changes). */
+.gus-button[data-pose='alarmed'] .gus {
+  animation: gus-hop var(--motion-gus-hop) var(--ease-standard);
+}
+@keyframes gus-hop {
+  50% {
+    transform: translateY(calc(-1 * var(--space-md)));
+  }
+}
+.gus-badge {
+  position: absolute;
+  top: calc(-1 * var(--space-xs));
+  right: calc(-1 * var(--space-xs));
+  display: grid;
+  place-items: center;
+  min-width: var(--space-3xl);
+  height: var(--space-3xl);
+  padding: 0 var(--space-xs);
+  background: var(--color-alarm);
+  color: var(--color-on-color);
+  border: var(--border-control) solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  font-family: var(--type-button-family);
+  font-weight: var(--type-button-weight);
+  font-size: var(--type-caption-size);
+}
+/*
+ * Gus's bubble (03-components.md › Gus bubble): to the right of his button,
+ * its square corner toward him. A tag in capitals with a dot in the line's
+ * tone, a sentence, what is known, "Show me", and a way to close it.
+ */
+.gus-bubble {
+  grid-area: map;
+  align-self: end;
+  justify-self: start;
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: var(--space-sm);
+  justify-items: start;
+  box-sizing: border-box;
+  width: min(
+    var(--size-panel-width-desk),
+    calc(100% - var(--gus-size) - 2 * var(--hud-inset) - var(--space-md))
+  );
+  margin: 0 0
+    calc(
+      var(--bar-height) + 2 * var(--bar-inset) + var(--space-md) + env(safe-area-inset-bottom, 0px)
+    )
+    calc(max(var(--hud-inset), env(safe-area-inset-left)) + var(--gus-size) + var(--space-md));
+  padding: var(--space-xl) calc(var(--size-touch-target) + var(--space-md)) var(--space-xl)
+    var(--space-2xl);
+  background: var(--color-surface);
+  border: var(--border-control) solid var(--color-ink);
+  border-radius: var(--radius-bubble);
+  animation: panel-fade var(--motion-chip) var(--ease-standard);
+}
+.gus-bubble p {
+  margin: 0;
+}
+/* The bubble's actions side by side (03-components.md › Gus bubble: 0–2 actions). */
+.gus-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+.gus-tag {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--color-text-muted);
+  font-family: var(--type-caps-label-family);
+  font-weight: var(--type-caps-label-weight);
+  font-size: var(--type-caps-label-size);
+  letter-spacing: var(--type-caps-label-letter-spacing);
+  text-transform: uppercase;
+}
+.gus-tag i {
+  flex: none;
+  width: var(--space-md);
+  height: var(--space-md);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+}
+.gus-bubble[data-tone='danger'] .gus-tag i {
+  background: var(--color-alarm);
+}
+.gus-bubble[data-tone='warn'] .gus-tag i {
+  background: var(--color-warn-bright);
+}
+.gus-text {
+  font-family: var(--type-bubble-family);
+  font-weight: var(--type-bubble-weight);
+  font-size: var(--type-bubble-size);
+  line-height: var(--type-bubble-line-height);
+}
+.gus-close {
+  position: absolute;
+  top: var(--space-xs);
+  right: var(--space-xs);
+  border-color: transparent;
+  background: none;
+}
+.app-shell:has(.context-panel) .gus-button,
+.app-shell[data-building] .gus-button,
+.app-shell:has(.context-panel) .gus-bubble,
+.app-shell[data-building] .gus-bubble {
+  visibility: hidden;
+}
+/* A landscape phone has a desk's size of Gus, and a narrower bubble (04-screens.md: compact
+   desk and landscape: 76 and 360). */
+@media (orientation: landscape) and (max-height: 499px) {
+  :root {
+    --gus-size: var(--size-gus-button-desktop);
+  }
+  .gus-bubble {
+    width: min(
+      var(--gus-bubble-width-landscape),
+      calc(100% - var(--gus-size) - 2 * var(--hud-inset) - var(--space-md))
+    );
+  }
+}
+@media (min-width: 1024px) and (min-height: 500px) {
+  :root {
+    --gus-size: var(--size-gus-button-desktop);
+  }
+  .gus-text {
+    font-size: var(--type-bubble-desktop-size);
+  }
+  /*
+   * On a desk the card is beside the map: he stays while one is open. While
+   * Build is open he steps aside here too: beside a card the tray reaches
+   * the map's left edge, where he stands, and he would be over its first tile.
+   */
+  .app-shell:has(.context-panel):not([data-building]) .gus-button,
+  .app-shell:has(.context-panel):not([data-building]) .gus-bubble {
+    visibility: visible;
+  }
+}
+.result-stars {
+  color: var(--color-star);
+  font-family: var(--type-button-family);
+  font-size: var(--m1-result-stars);
+  line-height: 1;
+  letter-spacing: var(--space-xs);
+}
+.run-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-md);
+}
+.run-actions button {
+  padding: var(--space-md) var(--space-2xl);
+}
+button.primary {
+  background: var(--color-accent);
+  color: var(--color-on-color);
+}
+@media (hover: hover) {
+  button.primary:hover:not(:disabled) {
+    background: var(--color-accent);
+    filter: brightness(1.08);
+  }
+}
+button.primary:focus-visible {
+  outline-color: var(--color-accent-ring);
+}
+/* The handoff's small question (Rewind dialog): 340 wide, the answer that loses something in red. */
+.run-dialog[data-small] {
+  width: min(100%, var(--size-dialog-width));
+  border-radius: var(--radius-sheet);
+}
+button.danger {
+  background: var(--color-alarm);
+  color: var(--color-on-color);
+}
+@media (hover: hover) {
+  button.danger:hover:not(:disabled) {
+    background: var(--color-alarm);
+    filter: brightness(1.08);
+  }
+}
+/* While Build is open, what sits above the play bar sits above the tray instead. */
+.app-shell[data-building] {
+  --tray-open: 1;
+}
+/* A toast (03-components.md): an ink pill above the play bar, its action in yellow. */
+.toast {
+  position: absolute;
+  left: 50%;
+  /* Above a card that floats over the map (`--lift`); otherwise above the bar, and the tray if it is open. */
+  bottom: var(
+    --lift,
+    calc(
+      var(--bar-height) + 2 * var(--bar-inset) + var(--tray-open) *
+        (var(--tray-height) + var(--space-md))
+    )
+  );
+  z-index: 2;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: var(--size-touch-target);
+  width: max-content;
+  max-width: calc(100% - 2 * var(--space-xl));
+  padding: 0 var(--space-2xl);
+  background: var(--color-ink);
+  color: var(--color-on-color);
+  border-radius: var(--radius-pill);
+  font-family: var(--type-button-family);
+  font-weight: var(--type-button-weight);
+}
+.toast button {
+  padding: 0 var(--space-md);
+  background: transparent;
+  color: var(--color-warn-bright);
+  border-color: transparent;
+  box-shadow: none;
+}
+@media (hover: hover) {
+  .toast button:hover:not(:disabled) {
+    background: transparent;
+    text-decoration: underline;
+  }
+}
+.toast button:focus-visible {
+  outline-color: var(--color-accent-ring);
+}
+/*
+ * The traffic legend (03-components.md): what the road colours mean, and a
+ * press turns them off and on. Phones have the switch in the ⋯ menu instead;
+ * where the map is too narrow for it beside the play bar, it sits above the
+ * bar (and the Build tray, when that is open), and above the line a toast
+ * takes there. Beside the bar it needs a map of 1180: the bar at its widest
+ * ("Done building") is 497, and the legend 312 with its inset and a gap.
+ */
+.legend {
+  position: absolute;
+  right: var(--hud-inset);
+  bottom: calc(
+    var(
+        --lift,
+        calc(
+          var(--bar-height) + 2 * var(--bar-inset) + var(--tray-open) *
+            (var(--tray-height) + var(--space-md))
+        )
+      ) +
+      var(--size-touch-target) + var(--space-md)
+  );
+  z-index: 1;
+  display: none;
+  align-items: center;
+  gap: var(--space-xl);
+  padding: var(--space-sm) var(--space-xl);
+  border-radius: var(--radius-lg);
+  font-family: var(--type-body-family);
+  font-weight: var(--type-caps-label-weight);
+  font-size: var(--type-caption-size);
+}
+.legend[aria-pressed='true'] {
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+.legend-step {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.legend-swatch {
+  width: var(--legend-swatch);
+  height: var(--legend-swatch);
+  background: var(--swatch);
+  border: var(--border-hairline) solid var(--color-ink);
+  border-radius: var(--space-xs);
+}
+.legend-swatch[data-step='moving'] {
+  --swatch: var(--color-congestion-moving);
+}
+.legend-swatch[data-step='slow'] {
+  --swatch: var(--color-congestion-slow);
+}
+.legend-swatch[data-step='crawling'] {
+  --swatch: var(--color-congestion-crawling);
+}
+.legend-swatch[data-step='stopped'] {
+  --swatch: var(--color-congestion-stopped);
+}
+.legend-swatch[data-hollow] {
+  background: transparent;
+  border: var(--border-control) solid var(--swatch);
+}
+@container map (min-width: 600px) {
+  .legend {
+    display: inline-flex;
+  }
+}
+@container map (min-width: 1180px) {
+  .legend {
+    bottom: var(--bar-inset);
+  }
+}
+/* More options (B15): a short menu at the long press or right-click. */
+.more-menu {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  min-width: calc(4 * var(--size-touch-target));
+  padding: var(--space-xs);
+  background: var(--color-surface);
+  border: var(--border-control) solid var(--color-ink);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elevation-card);
+}
+.more-menu button {
+  text-align: left;
+  border-color: transparent;
+  box-shadow: none;
+}
+/* The hover tooltip (B15): desktop only, never in the way of the pointer. */
+.map-tooltip {
+  position: absolute;
+  pointer-events: none;
+  white-space: nowrap;
+  padding: var(--space-xs) var(--space-md);
+  background: var(--color-ink);
+  color: var(--color-on-color);
+  border-radius: var(--radius-sm);
+  font-size: var(--type-caption-size);
+}
+.map-area {
+  grid-area: map;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  /* The legend asks how wide the map is, which a panel beside it changes. */
+  container: map / inline-size;
+  /*
+   * The map and everything over it (the banner, the legend, the loading veil)
+   * stack among themselves: the HUD's chips and the play bar, which share
+   * this grid cell, are always above the lot.
+   */
+  isolation: isolate;
+}
+.map-loading,
+.map-canvas {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+/*
+ * A refusal's tag (03-components.md › Map refusal tag): a red pill with the
+ * reason, just above the place on the map where the edit breaks a rule. The
+ * map moves it there (MapCanvas.tsx); the pill sits centred over that point.
+ */
+.refusal-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  margin: 0;
+  pointer-events: none;
+}
+.refusal-tag span {
+  position: absolute;
+  bottom: var(--space-xl);
+  left: 0;
+  transform: translateX(-50%);
+  padding: var(--space-xs) var(--space-xl);
+  background: var(--color-alarm);
+  color: var(--color-on-color);
+  border: var(--border-control) solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  font-family: var(--type-button-family);
+  font-weight: var(--type-button-weight);
+  font-size: var(--type-caption-size);
+  white-space: nowrap;
+}
+.map-loading {
+  background: var(--color-map-background);
+}
+/*
+ * The hint pins in words, for a keyboard or a screen reader, to which the
+ * map is one picture: a button for each pin, which opens its junction. Out
+ * of sight until one has the focus; then it shows at the map's left edge,
+ * clear of the chips above and the play bar below.
+ */
+.pin-list {
+  position: absolute;
+  top: 50%;
+  left: var(--space-xl);
+  z-index: 1;
+  max-width: calc(100% - 2 * var(--space-xl));
+  transform: translateY(-50%);
+}
+.pin-list ul {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pin-list button {
+  padding: var(--space-sm) var(--space-xl);
+  text-align: start;
+}
+.pin-list button:not(:focus-visible) {
+  position: absolute;
+  width: var(--border-hairline);
+  min-width: 0;
+  height: var(--border-hairline);
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/*
+ * The loading veil (04-screens.md › Loading): over the map until it is ready,
+ * under the HUD's chips. Its bar moves in steps, with no spinner.
+ */
+.loading-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  background: var(--color-map-background);
+}
+/* A rewind or another try is usually ready at once: the veil shows only if it isn't. */
+.loading-veil[data-later] {
+  visibility: hidden;
+  animation: veil-late 0s linear var(--veil-delay) forwards;
+}
+@keyframes veil-late {
+  to {
+    visibility: visible;
+  }
+}
+.loading-box {
+  display: grid;
+  gap: var(--space-md);
+  justify-items: center;
+  width: min(var(--veil-width), calc(100% - 2 * var(--space-2xl)));
+  text-align: center;
+}
+.loading-box strong {
+  font-family: var(--type-button-family);
+  font-weight: var(--type-button-weight);
+  font-size: var(--type-chip-title-size);
+}
+.loading-box span {
+  color: var(--color-text-muted);
+  font-size: var(--type-small-size);
+}
+.loading-bar {
+  justify-self: stretch;
+  height: var(--hud-meter-height);
+  overflow: hidden;
+  background: var(--color-meter-track);
+  border: var(--border-control) solid var(--color-ink);
+  border-radius: var(--radius-pill);
+}
+.loading-bar div {
+  height: 100%;
+  background: var(--color-accent);
+}
+.map-canvas canvas {
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+.map-canvas canvas:active {
+  cursor: grabbing;
+}
+.canvas-message {
+  position: absolute;
+  inset: var(--space-3xl);
+  max-width: var(--m1-message-width);
+  height: fit-content;
+  margin: auto;
+  padding: var(--space-2xl);
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+}
+.tool-icon {
+  flex: none;
+  width: var(--m1-tool-icon);
+  height: var(--m1-tool-icon);
+  stroke-width: var(--m1-tool-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* CSS custom properties cannot be used in media queries. */
+@media (orientation: landscape), (min-width: 1024px) {
+  /* A notch on the side the map now reaches: the HUD keeps clear of it. */
+  .hud {
+    padding-left: max(var(--hud-inset), env(safe-area-inset-left));
+  }
+  /*
+   * The Build tray on a wide screen (04-screens.md): one row, the tiles and
+   * then Pin, with no heading. Seven 44-point tiles and Pin need a map 460
+   * wide; a narrower one (a panel beside it) keeps the upright form. The
+   * toast and the legend, which sit above the tray, are told its height.
+   */
+  @container dock (min-width: 460px) {
+    .build-tray {
+      grid-template: 'tools pin' var(--tray-tile) / minmax(0, 1fr) auto;
+      max-width: var(--tray-row-width);
+    }
+    .tray-title,
+    .tray-hint {
+      display: none;
+    }
+  }
+  @container map (min-width: 460px) {
+    .toast,
+    .legend {
+      --tray-height: var(--tray-row-height);
+    }
+  }
+}
+/*
+ * The Build tools inside a card (04-screens.md › Build tray). A card over the
+ * map sits where the tray would, and a panel beside a landscape phone's map
+ * leaves the tray no room, so while a card is open the tools are in it: a
+ * row of seven tiles under the header, and Pin in the header beside Close.
+ * Only a desk has room for both, and keeps the tray. The tiles are narrow
+ * here (44 to 50 points), so their names take the small size; where even
+ * seven 44-point tiles don't fit (the panel on the smallest landscape
+ * phones), the last goes onto a second row.
+ */
+.app-shell:has(.context-panel) .play-dock .build-tray {
+  display: none;
+}
+.app-shell:has(.context-panel) {
+  --tray-open: 0;
+}
+.context-panel .build-tray {
+  flex: none;
+  grid-template: none / repeat(auto-fit, minmax(var(--size-touch-target), 1fr));
+  grid-auto-rows: var(--tray-tile);
+  align-items: stretch;
+  gap: 0;
+  width: auto;
+  max-width: none;
+  margin-bottom: var(--space-md);
+  padding: 0 var(--space-sm);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  animation: none;
+}
+.context-panel .tray-tools {
+  display: contents;
+}
+.context-panel .tray-title,
+.context-panel .tray-hint {
+  display: none;
+}
+/* Seven tools in a row across the card: a name shrinks with the card (10 at a
+   phone's 390), never past the caps label's own size. */
+.context-panel .tool-tile {
+  font-size: min(var(--type-caps-label-size), 2.6cqi);
+}
+.context-panel .tray-pin {
+  position: absolute;
+  top: calc(var(--card-pad) + (var(--size-touch-target) - var(--tray-pin-visual)) / 2);
+  right: calc(var(--card-pad) + var(--size-touch-target) + var(--space-md));
+}
+/* The title keeps clear of Pin. */
+.app-shell[data-building] .card-titles {
+  padding-right: calc(var(--tray-pin) + var(--space-md));
+}
+/* The narrowest phones: the card reaches nearly to the screen's edges, so seven tiles are 44 points each. */
+@media (max-width: 359px) {
+  .context-panel {
+    width: calc(100% - 2 * var(--space-2xs));
+  }
+  .context-panel .build-tray {
+    padding: 0;
+  }
+}
+/* A tablet's sheet is wide: its tiles have room for names at full size. */
+@media (min-width: 600px) and (min-height: 500px) {
+  .context-panel .tool-tile {
+    font-size: var(--type-caps-label-size);
+  }
+}
+/*
+ * The card beside the map (04-screens.md › Cards): a panel the height of the
+ * screen on a desk (420 wide, 380 on a screen up to 1152) and on a landscape
+ * phone (340, or half a very small screen). The map shrinks beside it, and
+ * the play bar stays.
+ */
+@media (min-width: 1024px) and (min-height: 500px),
+  (orientation: landscape) and (max-height: 499px) {
+  .app-shell:has(.context-panel) {
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr) var(--card-width);
+    grid-template-areas: 'map panel';
+    /* Nothing floats over the map here, so nothing is lifted above it. */
+    --lift: initial;
+  }
+  .context-panel {
+    grid-area: panel;
+    align-self: stretch;
+    justify-self: stretch;
+    width: auto;
+    max-height: none;
+    margin: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    border-width: 0 0 0 var(--border-container);
+    border-radius: 0;
+    box-shadow: none;
+    animation-name: panel-in;
+  }
+  .app-shell:has(.context-panel) .play-bar,
+  .app-shell:has(.context-panel) .legend {
+    visibility: visible;
+  }
+}
+@media (orientation: landscape) and (max-height: 499px) {
+  :root {
+    --card-width: min(var(--size-panel-width-landscape), 50%);
+  }
+  /* A landscape phone's panel is short (320 points at the least): the whole
+     card scrolls, tools and all, with its header (Close) held at the top and
+     its quote row at the bottom, so neither is ever cut off. */
+  .context-panel {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .context-panel .card-body {
+    flex: none;
+    overflow: visible;
+  }
+  .context-panel .card-head,
+  .context-panel .card-foot {
+    position: sticky;
+    z-index: 1;
+    background: var(--color-surface);
+  }
+  .context-panel .card-head {
+    top: 0;
+  }
+  .context-panel .card-foot {
+    bottom: 0;
+    margin-top: auto;
+  }
+}
+@media (min-width: 1024px) and (min-height: 500px) {
+  :root {
+    --card-width: var(--size-panel-width-desk-s);
+  }
+  /* A desk has room for the tray over the map and the card beside it. */
+  .app-shell:has(.context-panel) .play-dock .build-tray {
+    display: grid;
+  }
+  .app-shell[data-building]:has(.context-panel) {
+    --tray-open: 1;
+  }
+  .context-panel .build-tray {
+    display: none;
+  }
+  .app-shell[data-building] .card-titles {
+    padding-right: 0;
+  }
+}
+@media (min-width: 1153px) and (min-height: 500px) {
+  :root {
+    --card-width: var(--size-panel-width-desk);
+  }
+}
+/*
+ * A narrow map (04-screens.md: "never smaller targets"): the narrowest
+ * phones, or any screen where a panel beside the map leaves it little room.
+ * These ask how wide the map is, not the screen: the HUD, the map and the
+ * play bar's dock share one grid cell, and each is a container.
+ *
+ * With the map under 390 wide the chips take two rows, the stars and meter
+ * above the rest; under 360 the money loses its decimals ("$2M") and the
+ * speed track drops 2×; under 300 it drops 4× as well; under 240 the
+ * right-hand chips wrap again. What sits under the HUD starts below however
+ * many rows there are.
+ *
+ * A container's width is measured inside its padding, so the HUD's own
+ * figures are the map's less its two 10-point insets: 369 for 389, and so on.
+ */
+@container hud (max-width: 369px) {
+  .hud-left {
+    flex-basis: 100%;
+  }
+}
+@container map (max-width: 389px) {
+  .run-banner {
+    --hud-rows: 2;
+  }
+}
+@container hud (max-width: 339px) {
+  .money-short {
+    display: none;
+  }
+  .money-tiny {
+    display: inline;
+  }
+}
+@container dock (max-width: 359px) {
+  .speed[data-speed='2'] {
+    display: none;
+  }
+  /* Seven 44-point tiles need 308: the tray reaches nearly to the map's edges, its tiles to its own. */
+  .build-tray {
+    width: calc(100% - 2 * var(--space-2xs));
+    padding-inline: 0;
+  }
+  .tray-title {
+    margin-left: var(--tray-pad);
+  }
+  .tray-pin {
+    margin-right: var(--tray-pad);
+  }
+  /* Seven 44-point tiles: a name ("Crossings") shrinks with the dock so it
+     doesn't reach its neighbours, never past the caps label's own size. */
+  .tool-tile {
+    font-size: min(var(--type-caps-label-size), 3.1cqi);
+  }
+}
+@container dock (max-width: 299px) {
+  .speed[data-speed='4'] {
+    display: none;
+  }
+}
+@container hud (max-width: 219px) {
+  .hud-right {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+}
+@container map (max-width: 239px) {
+  .run-banner {
+    --hud-rows: 3;
+  }
+}
+/* Landscape phones: the legend is the switch in the ⋯ menu. */
+@media (max-height: 499px) {
+  .map-area .legend {
+    display: none;
+  }
+}
+/* Landscape phones and the desk family have 48-point chips (04-screens.md › HUD). */
+@media (min-width: 1024px) and (min-height: 500px),
+  (orientation: landscape) and (max-height: 499px) {
+  :root {
+    --hud-chip: var(--size-hud-chip-desktop);
+  }
+}
+/*
+ * The desk family (04-screens.md): a wider inset, a taller play bar, and Redo
+ * beside Undo.
+ */
+@media (min-width: 1024px) and (min-height: 500px) {
+  :root {
+    --hud-inset: var(--space-2xl);
+    --hud-value-size: var(--type-hud-value-desktop-size);
+    --hud-pad: var(--space-xl);
+    --hud-chip-gap: var(--space-md);
+    --hud-stars: var(--m1-stars);
+    --bar-height: var(--size-bar-desktop);
+    --bar-icon-button: var(--size-icon-button-desktop);
+    --bar-build: var(--size-build-button-desktop);
+  }
+  .icon-button.redo {
+    display: inline-flex;
+  }
+  /* "Done building", the tools' number keys and Build's own key, B. */
+  .build-short {
+    display: none;
+  }
+  .build-long,
+  .tool-key {
+    display: inline;
+  }
+  :root {
+    --tray-tile: var(--size-tool-tile-desktop-h);
+  }
+  .tool-tile {
+    font-size: var(--type-caption-size);
+  }
+  .build-button {
+    padding: 0 var(--space-3xl);
+  }
+  /*
+   * The wide HUD, where the map is wide enough for it: the gridlock chip on
+   * its own with its name and percentage, and the money in full. With a panel
+   * open beside a 1024-wide map there isn't the room, and the compact form
+   * stays (04-screens.md › Cards: the chip collapses, the money goes short).
+   * The map must be 760 wide: the HUD, inside its two 16-point insets, 728.
+   */
+  @container hud (min-width: 728px) {
+    .hud-left {
+      gap: var(--hud-gap);
+    }
+    .hud-left .stars-button,
+    .hud-left .goals + .gridlock-chip {
+      padding: 0 var(--hud-pad);
+      border: var(--border-control) solid var(--color-ink);
+      border-radius: var(--radius-pill);
+    }
+    .hud-left .goals + .gridlock-chip[data-state='alarm'] {
+      border-color: var(--color-alarm);
+    }
+    /* The stars are their own chip here, and stay calm. */
+    .hud-left:has(.gridlock-chip[data-state='alarm']) .stars-button {
+      animation: none;
+    }
+    .gridlock-meter {
+      width: var(--size-meter-desktop-w);
+      height: var(--size-meter-desktop-h);
+    }
+    .chip-label,
+    .chip-value {
+      display: inline-flex;
+    }
+    .chip-value {
+      justify-content: flex-end;
+    }
+    .money-short {
+      display: none;
+    }
+    .money-full {
+      display: inline;
+    }
+  }
+  /* The goal beside the stars, where there is room for that too. */
+  @container hud (min-width: 960px) {
+    .goal-now {
+      display: inline;
+    }
+  }
+}
+/*
+ * Reduced motion (05-interactions.md › Motion). The durations every animation
+ * reads are redefined for it in one place: the handoff's own in
+ * design-tokens.css (panels and sheets fade for 120 ms; hops, flights and
+ * pulses stop), and here the ones the handoff gives only as prose. A press is
+ * instant, a badge doesn't scale, and the result chip fades in.
+ */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-press: 0ms;
+    --motion-micro: 0ms;
+    --motion-chip: 120ms;
+  }
+  button:active:not(:disabled) {
+    transform: none;
+  }
+  .context-panel,
+  .result-chip {
+    animation-name: panel-fade;
+  }
+  /* The gridlock chip's border and the map's edge stay red without pulsing. */
+  .gridlock-chip[data-state='alarm'],
+  .hud-left:has(.gridlock-chip[data-state='alarm']) .stars-button,
+  .gridlock-edge,
+  .app-shell[data-pulse-build] .build-button {
+    animation: none;
+  }
+}
